@@ -1,176 +1,587 @@
-<!doctype html>
-<html lang="ko">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#050505">
-    <meta name="color-scheme" content="dark">
-    <meta name="description" content="김진호 · 정세연의 결혼식에 초대합니다. 2027년 2월 28일 일요일 오후 1시, 더채플앳논현 라포레홀.">
-    <title>김진호 · 정세연 | Wedding Invitation</title>
-    <link rel="stylesheet" href="styles.css">
-  </head>
-  <body>
-    <main class="site">
-      <section aria-label="표지" class="scene cover" id="cover">
-        <div class="scene-inner">
-          <img alt="흑백 계단에서 서로를 바라보는 두 사람" class="cover-image" decoding="sync" draggable="false" src="photos/cover.jpg">
-          <div class="cover-copy">
-            <p class="eyebrow">OUR WEDDING INVITATION</p>
-            <h1 class="names">김진호 · 정세연</h1>
-            <p class="date-small">2027. 02. 28</p>
-            <a class="begin" href="#invite">SCROLL TO BEGIN  ↓</a>
-          </div>
-        </div>
-      </section>
-      <section aria-label="초대의 글" class="scene invitation" id="invite">
-        <div class="scene-inner" id="story">
-          <img class="invitation-photo" src="photos/story.jpg" alt="흰 바탕에 놓인 반지와 작은 흰 꽃" decoding="async" draggable="false">
-          <div class="invitation-note">
-            <p class="copy">소중한 분들을 모시고<br>저희의 새로운 시작을 나누고자 합니다.<br>따뜻한 마음으로 축복해 주시면<br>감사하겠습니다.</p>
-            <p class="signature">김진호 · 정세연</p>
-          </div>
-          <div class="scene-links">
-            <a href="#cover">↑ COVER</a>
-            <span class="sequence">02 / 06</span>
-            <a href="#studio-stop">GALLERY ↓</a>
-          </div>
-        </div>
-      </section>
-      <section aria-label="스튜디오와 스냅 갤러리" class="gallery-run">
-        <span aria-hidden="true" class="gallery-stop" id="studio-stop"></span>
-        <span aria-hidden="true" class="gallery-stop second" id="snap-stop"></span>
-        <div class="gallery-fixed">
-          <header class="gallery-header">
-            <p class="eyebrow">OUR MOMENTS</p>
-            <h2 class="gallery-title">Gallery</h2>
-            <nav aria-label="갤러리 선택" class="gallery-tabs">
-              <a class="studio-tab" href="#studio-stop">STUDIO</a>
-              <a class="snap-tab" href="#snap-stop">SNAP</a>
-              <span aria-hidden="true" class="tab-underline"></span>
-            </nav>
-          </header>
-          <div class="gallery-photos">
-            <div aria-label="STUDIO 사진" class="photo-set studio">
-              <div class="fallback-title">
-                <strong>STUDIO</strong>
-                <a href="#snap-stop">SNAP</a>
-              </div>
-              <div aria-label="STUDIO 사진: 좌우로 스와이프해서 넘기기" class="photo-carousel" tabindex="0">
-                <figure aria-label="STUDIO 1 / 3" class="photo-card" id="studio-photo-1">
-                  <img alt="부케를 든 흑백 스튜디오 사진" decoding="sync" draggable="false" loading="eager" src="photos/studio/01.jpg">
-                  <figcaption>01  /  03</figcaption>
-                </figure>
-                <figure aria-label="STUDIO 2 / 3" class="photo-card" id="studio-photo-2">
-                  <img alt="한복을 입고 서로 바라보는 두 사람" decoding="sync" draggable="false" loading="lazy" src="photos/studio/02.jpg">
-                  <figcaption>02  /  03</figcaption>
-                </figure>
-                <figure aria-label="STUDIO 3 / 3" class="photo-card" id="studio-photo-3">
-                  <img alt="계단에서 손을 맞잡은 흑백 웨딩 사진" decoding="sync" draggable="false" loading="lazy" src="photos/studio/03.jpg">
-                  <figcaption>03  /  03</figcaption>
-                </figure>
-              </div>
-              <div aria-hidden="true" class="photo-instructions">‹    SWIPE PHOTOS    ›</div>
-            </div>
-            <div aria-label="SNAP 사진" class="photo-set snap">
-              <div class="fallback-title">
-                <a href="#studio-stop">STUDIO</a>
-                <strong>SNAP</strong>
-              </div>
-              <div aria-label="SNAP 사진: 좌우로 스와이프해서 넘기기" class="photo-carousel" tabindex="0">
-                <figure aria-label="SNAP 1 / 3" class="photo-card" id="snap-photo-1">
-                  <img alt="자연광 아래 부케와 흰 드레스" decoding="sync" draggable="false" loading="eager" src="photos/snap/01.jpg">
-                  <figcaption>01  /  03</figcaption>
-                </figure>
-                <figure aria-label="SNAP 2 / 3" class="photo-card" id="snap-photo-2">
-                  <img alt="촛불 케이크 앞에서 미소 짓는 두 사람" decoding="sync" draggable="false" loading="lazy" src="photos/snap/02.jpg">
-                  <figcaption>02  /  03</figcaption>
-                </figure>
-                <figure aria-label="SNAP 3 / 3" class="photo-card" id="snap-photo-3">
-                  <img alt="정원을 함께 걷는 두 사람" decoding="sync" draggable="false" loading="lazy" src="photos/snap/03.jpg">
-                  <figcaption>03  /  03</figcaption>
-                </figure>
-              </div>
-              <div aria-hidden="true" class="photo-instructions">‹    SWIPE PHOTOS    ›</div>
-            </div>
-          </div>
-          <footer class="gallery-footer">
-            <div class="gallery-state studio-state">
-              <a href="#invite">↑ 초대의 글</a>
-              <span class="count">01 / 02</span>
-              <a href="#snap-stop">SNAP ↓</a>
-            </div>
-            <div class="gallery-state snap-state">
-              <a href="#studio-stop">↑ STUDIO</a>
-              <span class="count">02 / 02</span>
-              <a href="#date">예식 안내 ↓</a>
-            </div>
-          </footer>
-        </div>
-      </section>
-      <section aria-label="예식 안내" class="scene wedding-day" id="date">
-        <div class="scene-inner">
-          <p class="eyebrow">WEDDING DAY</p>
-          <div class="rule"></div>
-          <h2 class="day">2027. 02. 28</h2>
-          <p class="time">일요일 · 오후 1시</p>
-          <div class="rule"></div>
-          <h3 class="venue">더채플앳논현</h3>
-          <p class="venue-sub">라포레홀</p>
-          <section class="directions" aria-labelledby="directions-title">
-            <h4 id="directions-title">오시는 길</h4>
-            <ul>
-              <li>지하철 9호선 언주역 7번 출구 도보 3분</li>
-              <li>지하철 2호선 역삼역 6번 출구 도보 7분</li>
-            </ul>
-            <a class="map-link" href="https://map.naver.com/p/search/%EB%8D%94%EC%B1%84%ED%94%8C%EC%95%B3%EB%85%BC%ED%98%84" rel="noopener noreferrer" target="_blank">네이버 지도에서 보기 ↗</a>
-          </section>
-          <div class="scene-links">
-            <a href="#snap-stop">↑ SNAP</a>
-            <span class="sequence">05 / 06</span>
-            <a href="#thanks">THANK YOU ↓</a>
-          </div>
-        </div>
-      </section>
-      <section aria-label="감사 인사" class="scene thanks" id="thanks">
-        <div class="scene-inner">
-          <p class="eyebrow">JINHO &amp; SEYEON</p>
-          <div class="rule"></div>
-          <h2 class="thanks-title">Thank you.</h2>
-          <p class="copy">FOR BEING PART OF OUR STORY</p>
-          <p class="names">김진호 · 정세연</p>
-          <div class="scene-links">
-            <a href="#date">↑ WEDDING DAY</a>
-            <span class="sequence">06 / 06</span>
-            <a href="#cover">처음으로 ↑</a>
-          </div>
-        </div>
-      </section>
-    </main>
-    <nav aria-label="섹션 바로가기" class="section-nav">
-      <a aria-label="표지" href="#cover">
-        <span aria-hidden="true" class="dot"></span>
-        <span class="nav-label">COVER</span>
-      </a>
-      <a aria-label="초대의 글" href="#invite">
-        <span aria-hidden="true" class="dot"></span>
-        <span class="nav-label">INVITATION</span>
-      </a>
-      <a aria-label="스튜디오 갤러리" href="#studio-stop">
-        <span aria-hidden="true" class="dot"></span>
-        <span class="nav-label">STUDIO</span>
-      </a>
-      <a aria-label="스냅 갤러리" href="#snap-stop">
-        <span aria-hidden="true" class="dot"></span>
-        <span class="nav-label">SNAP</span>
-      </a>
-      <a aria-label="예식 안내" href="#date">
-        <span aria-hidden="true" class="dot"></span>
-        <span class="nav-label">WEDDING DAY</span>
-      </a>
-      <a aria-label="감사 인사" href="#thanks">
-        <span aria-hidden="true" class="dot"></span>
-        <span class="nav-label">THANK YOU</span>
-      </a>
-    </nav>
-  </body>
-</html>
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><meta content="#f1f0ec" name="theme-color"/><meta content="light" name="color-scheme"/><meta content="김진호 · 정세연의 결혼식에 초대합니다. 2027년 2월 28일 일요일 오후 1시, 더채플앳논현 6층 라포레홀." name="description"/><title>김진호 · 정세연 결혼식에 초대합니다</title><meta content="noindex,nofollow" name="robots"/><meta content="website" property="og:type"/><meta content="김진호 · 정세연 결혼식에 초대합니다" property="og:title"/><meta content="2027년 2월 28일 일요일 오후 1시 · 더채플앳논현 6층 라포레홀" property="og:description"/><meta content="https://jinhoseyeon.site/og.jpg" property="og:image"/><meta content="800" property="og:image:width"/><meta content="400" property="og:image:height"/><meta content="summary_large_image" name="twitter:card"/><link href="apple-touch-icon.png" rel="apple-touch-icon"/><link as="image" fetchpriority="high" href="photos/cover.webp" rel="preload"/><link href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23f7f6f2%22/%3E%3Cpolygon%20points%3D%2245.0%2C32.0%2045.0%2C40.6%2044.8%2C43.4%2044.6%2C45.3%2044.3%2C46.8%2043.9%2C48.0%2043.3%2C49.0%2042.7%2C49.8%2041.9%2C50.4%2040.9%2C50.9%2039.6%2C51.2%2037.8%2C51.4%2032.0%2C51.5%2026.2%2C51.4%2024.4%2C51.2%2023.1%2C50.9%2022.1%2C50.4%2021.3%2C49.8%2020.7%2C49.0%2020.1%2C48.0%2019.7%2C46.8%2019.4%2C45.3%2019.2%2C43.4%2019.0%2C40.6%2019.0%2C32.0%2019.0%2C23.4%2019.2%2C20.6%2019.4%2C18.7%2019.7%2C17.2%2020.1%2C16.0%2020.7%2C15.0%2021.3%2C14.2%2022.1%2C13.6%2023.1%2C13.1%2024.4%2C12.8%2026.2%2C12.6%2032.0%2C12.5%2037.8%2C12.6%2039.6%2C12.8%2040.9%2C13.1%2041.9%2C13.6%2042.7%2C14.2%2043.3%2C15.0%2043.9%2C16.0%2044.3%2C17.2%2044.6%2C18.7%2044.8%2C20.6%2045.0%2C23.4%22%20fill%3D%22%23171614%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2212.5%22%20r%3D%224.4%22%20fill%3D%22%23f7f6f2%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2251.5%22%20r%3D%224.4%22%20fill%3D%22%23f7f6f2%22/%3E%3C/svg%3E" rel="icon"/><style>
+/* 김진호 · 정세연 모바일 청첩장
+   위아래로 넘기면 화면이 한 장씩 맞춰집니다. 색·글꼴·치수는 바로 아래 변수에서 바꿉니다. */
+/* 글자 크기는 여섯 단계(--t-display 대표 글자 · --t-title 화면 제목 · --t-sub 소제목 · --t-body 본문 · --t-small 보조 · --t-micro 이동 표시)만 씁니다.
+   화면이 낮아지면 맨 아래 @media에서 이 값들만 줄입니다. --after-title은 제목과 첫 내용 사이 간격입니다. */
+:root{color-scheme:light;/* 바탕:페이지(위아래 띠 포함) · 각 화면 · 사진 뒤 */
+--page:#f1f0ec;--panel:#f7f6f2;--tray:#eceae5;/* 글자:진한 순서 */
+--ink:#171614;--ink-2:#33312e;--ink-3:#474542;--muted:#5c5a56;--faint:#6b6965;--fainter:#716f6a;--rule:#8a8883;--border:#999792;--hairline:#d9d7d1;--dot:#4f4d4a;--dot-halo:#f4f3ef80;--chip:rgba(255,255,255,.9);--chip-line:rgba(23,22,20,.16);--map-ground:#fbfaf8;--map-road:#e3e1db;--serif:Georgia,'Times New Roman',serif;--sans:'Apple SD Gothic Neo','Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;--panel-h:min(88vh,760px);--gutter:calc((100vh - var(--panel-h))/2);--ease:cubic-bezier(.45,0,.25,1);--cover-rest:calc(clamp(20px,6vw,42px) + 186px);--t-display:32px;--t-title:21px;--t-sub:16px;--t-body:14px;--t-small:12.5px;--t-micro:11px;--after-title:30px}
+@supports(height:1svh){:root{--panel-h:min(88svh,760px);--gutter:calc((100svh - var(--panel-h))/2)}}
+*{box-sizing:border-box}
+/* overflow-anchor: 화면 안의 내용이 펼쳐지거나 접혀도 브라우저가 스크롤 위치를 따라 옮기지 않게 합니다 (화면이 한 장씩 맞춰져 있어야 하므로) */
+html{margin:0;background:var(--page);scroll-snap-type:y mandatory;scroll-padding-block:var(--gutter);scroll-behavior:smooth;scrollbar-width:none;overflow-anchor:none}
+html::-webkit-scrollbar{display:none}
+body{margin:0;color:var(--ink);background:var(--page);font-family:var(--sans);overflow-x:clip;-webkit-text-size-adjust:100%;word-break:keep-all}
+body::before,body::after{content:'';position:fixed;left:0;right:0;height:var(--gutter);background:var(--page);z-index:5;pointer-events:none}
+body::before{top:0}body::after{bottom:0}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible{outline:1px solid currentColor;outline-offset:4px}
+img{display:block;max-width:100%;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none;pointer-events:none}
+p,h1,h2,h3,figure{margin:0}
+.site{width:min(100%,520px);margin-inline:auto;padding-block:var(--gutter)}
+
+/* 화면 한 장 */
+.scene{height:var(--panel-h);position:relative;scroll-snap-align:start;scroll-snap-stop:always;background:var(--panel);overflow:clip;isolation:isolate;view-timeline-name:--section;view-timeline-axis:block;view-timeline-inset:var(--gutter)}
+.scene-inner{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(20px,6vw,42px);padding-bottom:64px;text-align:center;position:relative}
+
+.rule{flex:none;width:32px;height:1px;background:var(--rule);margin:26px auto}
+.copy{font-size:var(--t-body);line-height:2.1;color:var(--ink-3)}
+.section-title{font-size:var(--t-title);font-weight:400;line-height:1.3;letter-spacing:.1em;text-indent:.1em;color:var(--ink)}
+/* 화면 아래의 이전 · 순서 · 다음 */
+.scene-links{position:absolute;left:26px;right:26px;bottom:20px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;font-size:var(--t-micro);line-height:1.5;letter-spacing:.06em;color:var(--muted);z-index:3}
+.scene-links a{padding:10px 0;min-height:36px}
+.scene-links>:first-child{justify-self:start}.scene-links>:last-child{justify-self:end}
+.scene-links .sequence{font-family:var(--serif);color:var(--fainter);font-size:var(--t-micro);letter-spacing:.18em}
+
+/* 표지 */
+/* 사진은 화면 아래쪽에 중심을 둔 큰 원을 따라 돌아 들어와 가운데 홈에 앉습니다. 중심 위치(--pivot)와 한 장 사이 각도는 스크립트가 화면 크기에서 계산합니다. */
+/* 손글씨 한 줄은 사진 위에 따로 놓습니다. --k는 그 줄의 높이(사진 너비 대비)라서, 사진 크기를 정할 때 함께 뺍니다. --cover-rest는 사진과 손글씨를 뺀 나머지 높이입니다. */
+.cover .scene-inner{--rim:6px;--k:0.1216;--fw:min(84%,calc((var(--panel-h) - var(--cover-rest))*2/3/(1 + var(--k)*2/3)))}
+.cover-script{flex:none;width:calc(var(--fw)*0.86);margin:0 0 calc(var(--rim) + 14px);line-height:0;color:var(--ink);transform:rotate(0deg)}
+.cover-script svg{display:block;width:100%;height:auto;overflow:visible}
+.cover-frame{--pivot:600px;position:relative;flex:none;aspect-ratio:2/3;width:var(--fw)}
+.cover-slot{position:absolute;inset:calc(var(--rim)*-1);background:var(--tray);clip-path:polygon(100.00% 50.00%,99.96% 66.80%,99.83% 72.14%,99.61% 76.01%,99.31% 79.12%,98.92% 81.75%,98.44% 84.05%,97.87% 86.08%,97.20% 87.89%,96.44% 89.52%,95.58% 91.00%,94.61% 92.33%,93.53% 93.53%,92.33% 94.61%,91.00% 95.58%,89.52% 96.44%,87.89% 97.20%,86.08% 97.87%,84.05% 98.44%,81.75% 98.92%,79.12% 99.31%,76.01% 99.61%,72.14% 99.83%,66.80% 99.96%,50.00% 100.00%,33.20% 99.96%,27.86% 99.83%,23.99% 99.61%,20.88% 99.31%,18.25% 98.92%,15.95% 98.44%,13.92% 97.87%,12.11% 97.20%,10.48% 96.44%,9.00% 95.58%,7.67% 94.61%,6.47% 93.53%,5.39% 92.33%,4.42% 91.00%,3.56% 89.52%,2.80% 87.89%,2.13% 86.08%,1.56% 84.05%,1.08% 81.75%,0.69% 79.12%,0.39% 76.01%,0.17% 72.14%,0.04% 66.80%,0.00% 50.00%,0.04% 33.20%,0.17% 27.86%,0.39% 23.99%,0.69% 20.88%,1.08% 18.25%,1.56% 15.95%,2.13% 13.92%,2.80% 12.11%,3.56% 10.48%,4.42% 9.00%,5.39% 7.67%,6.47% 6.47%,7.67% 5.39%,9.00% 4.42%,10.48% 3.56%,12.11% 2.80%,13.92% 2.13%,15.95% 1.56%,18.25% 1.08%,20.88% 0.69%,23.99% 0.39%,27.86% 0.17%,33.20% 0.04%,50.00% 0.00%,66.80% 0.04%,72.14% 0.17%,76.01% 0.39%,79.12% 0.69%,81.75% 1.08%,84.05% 1.56%,86.08% 2.13%,87.89% 2.80%,89.52% 3.56%,91.00% 4.42%,92.33% 5.39%,93.53% 6.47%,94.61% 7.67%,95.58% 9.00%,96.44% 10.48%,97.20% 12.11%,97.87% 13.92%,98.44% 15.95%,98.92% 18.25%,99.31% 20.88%,99.61% 23.99%,99.83% 27.86%,99.96% 33.20%)}
+/* 창: 홈 모양으로 뚫린 구멍. 사진은 그 뒤에서 원 궤적으로 지나가고 구멍 안쪽만 보입니다. */
+.cover-window{position:absolute;inset:0;clip-path:polygon(100.00% 50.00%,99.96% 66.80%,99.83% 72.14%,99.61% 76.01%,99.31% 79.12%,98.92% 81.75%,98.44% 84.05%,97.87% 86.08%,97.20% 87.89%,96.44% 89.52%,95.58% 91.00%,94.61% 92.33%,93.53% 93.53%,92.33% 94.61%,91.00% 95.58%,89.52% 96.44%,87.89% 97.20%,86.08% 97.87%,84.05% 98.44%,81.75% 98.92%,79.12% 99.31%,76.01% 99.61%,72.14% 99.83%,66.80% 99.96%,50.00% 100.00%,33.20% 99.96%,27.86% 99.83%,23.99% 99.61%,20.88% 99.31%,18.25% 98.92%,15.95% 98.44%,13.92% 97.87%,12.11% 97.20%,10.48% 96.44%,9.00% 95.58%,7.67% 94.61%,6.47% 93.53%,5.39% 92.33%,4.42% 91.00%,3.56% 89.52%,2.80% 87.89%,2.13% 86.08%,1.56% 84.05%,1.08% 81.75%,0.69% 79.12%,0.39% 76.01%,0.17% 72.14%,0.04% 66.80%,0.00% 50.00%,0.04% 33.20%,0.17% 27.86%,0.39% 23.99%,0.69% 20.88%,1.08% 18.25%,1.56% 15.95%,2.13% 13.92%,2.80% 12.11%,3.56% 10.48%,4.42% 9.00%,5.39% 7.67%,6.47% 6.47%,7.67% 5.39%,9.00% 4.42%,10.48% 3.56%,12.11% 2.80%,13.92% 2.13%,15.95% 1.56%,18.25% 1.08%,20.88% 0.69%,23.99% 0.39%,27.86% 0.17%,33.20% 0.04%,50.00% 0.00%,66.80% 0.04%,72.14% 0.17%,76.01% 0.39%,79.12% 0.69%,81.75% 1.08%,84.05% 1.56%,86.08% 2.13%,87.89% 2.80%,89.52% 3.56%,91.00% 4.42%,92.33% 5.39%,93.53% 6.47%,94.61% 7.67%,95.58% 9.00%,96.44% 10.48%,97.20% 12.11%,97.87% 13.92%,98.44% 15.95%,98.92% 18.25%,99.31% 20.88%,99.61% 23.99%,99.83% 27.86%,99.96% 33.20%)}
+.cover-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.48);transform-origin:50% calc(100% + var(--pivot));will-change:transform;-webkit-user-select:none;user-select:none}
+.cover-image{background:var(--tray);font-size:0;color:transparent;transition:opacity .35s}
+.cover-image:not(:first-of-type){visibility:hidden}
+/* 여는 연출: 사진을 다 받을 때까지 빈 홈만 보여 줍니다 */
+.cover-frame.waiting .cover-image{opacity:0}
+/* 날개: 홈의 위아래 가운데에서 사진을 잡아 주는 반달 모양. 제자리에 있고 사진이 그 밑으로 끼워집니다. */
+.cover-wing{position:absolute;left:39%;width:22%;aspect-ratio:3/1;z-index:2;background:var(--panel);pointer-events:none}
+.cover-wing.top{top:calc(var(--rim)*-1 - 1px);border-radius:0 0 50% 50%/0 0 100% 100%}
+.cover-wing.bottom{bottom:calc(var(--rim)*-1 - 1px);border-radius:50% 50% 0 0/100% 100% 0 0}
+.cover-track{display:none;position:absolute;top:0;bottom:0;left:0;width:100%;z-index:3;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.js .cover-track{display:flex}
+.cover-track::-webkit-scrollbar{display:none}
+.cover-track:focus-visible{outline:1px solid var(--ink-3);outline-offset:-1px}
+.cover-track,.cover-track *{touch-action:pan-x pan-y}
+.cover-track i{flex:none;width:100%;scroll-snap-align:center;scroll-snap-stop:always}
+.cover-amp{color:var(--muted);letter-spacing:0;text-indent:0}
+/* 사진 순서 표시: 사진 바로 아래. 지금 보는 사진은 길쭉한 막대로 표시합니다. */
+.cover-dots{flex:none;display:flex;justify-content:center;align-items:center;gap:6px;height:5px;margin-top:calc(var(--rim) + 11px)}
+.cover-dots i{width:5px;height:5px;border-radius:3px;background:var(--dot);opacity:.36;transition:width .35s var(--ease),opacity .35s,background-color .35s}
+.cover-dots i.on{width:18px;opacity:1;background:var(--ink)}
+.cover-names{flex:none;display:flex;flex-direction:row;justify-content:center;gap:.7em;margin-top:16px;font-size:var(--t-title);font-weight:400;line-height:1.5;letter-spacing:.22em;text-indent:.22em}
+.cover-date{flex:none;font-family:var(--serif);font-size:var(--t-small);line-height:1.5;letter-spacing:.22em;text-indent:.22em;color:var(--muted);margin-top:9px}
+
+/* 초대의 글 */
+.invitation-lead{font-size:var(--t-sub);font-weight:400;line-height:1.9;color:var(--ink);margin-top:var(--after-title)}
+.invitation .copy{margin-top:26px}
+.parents{margin-top:30px;display:grid;gap:8px;font-size:var(--t-body);line-height:1.6;color:var(--faint)}
+.parents .child{color:var(--ink);margin-left:.9em;letter-spacing:.06em;font-weight:500}
+
+/* 갤러리: 스튜디오 · 스냅 두 장이 같은 자리에서 바뀝니다 */
+.gallery-run{height:calc(var(--panel-h)*2);position:relative;background:var(--panel);view-timeline-name:--gallery;view-timeline-axis:block;view-timeline-inset:var(--gutter)}
+.gallery-stop{position:absolute;top:0;left:0;width:1px;height:1px;scroll-snap-align:start;scroll-snap-stop:always;pointer-events:none}.gallery-stop.second{top:var(--panel-h)}
+/* 스크롤 연동 애니메이션이 없는 브라우저: 두 앨범을 위아래로 나란히 보여 줍니다 */
+.gallery-fixed{position:relative;background:var(--panel)}
+.gallery-header,.gallery-footer{display:none}
+.photo-set{height:var(--panel-h);padding:24px;display:flex;flex-direction:column;gap:12px;background:var(--panel)}
+.fallback-title{flex:none;font-size:var(--t-small);line-height:1.6;letter-spacing:.15em;text-align:center;padding:10px}
+.fallback-title strong{display:inline-block;border-bottom:2px solid var(--ink);padding-bottom:7px;margin-inline:15px}
+.fallback-title a{margin-inline:15px;color:var(--faint)}
+/* 사진은 한 장씩 보이고 옆으로 넘깁니다. 사진 위에서는 위아래(화면 이동)와 좌우(사진 넘김)만 받고, 두 손가락 확대와 두 번 눌러 확대는 받지 않습니다 */
+.carousel-wrap{position:relative;flex:1;min-height:0;display:flex}
+.photo-carousel{flex:1;min-width:0;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;background:var(--tray)}
+.photo-carousel::-webkit-scrollbar{display:none}
+.photo-carousel:focus-visible{outline:1px solid var(--ink-3);outline-offset:-1px}
+.photo-carousel,.photo-carousel *{touch-action:pan-x pan-y}
+.photo-card{position:relative;flex:0 0 100%;width:100%;height:100%;min-width:0;min-height:0;margin:0;scroll-snap-align:start;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.photo-card img{width:100%;height:100%;object-fit:contain;filter:saturate(.48)}
+.photo-card figcaption{position:absolute;right:11px;bottom:10px;padding:6px 9px;background:var(--chip);box-shadow:0 0 0 1px var(--chip-line);color:var(--ink);font-family:var(--serif);font-size:var(--t-micro);line-height:1.1;letter-spacing:.18em}
+.photo-hint{flex:none;text-align:center;font-size:var(--t-micro);line-height:1.5;letter-spacing:.08em;color:var(--faint)}
+/* 마우스로 볼 때만 보이는 이전 · 다음 버튼 */
+.carousel-step{display:none}
+@media(hover:hover) and (pointer:fine){
+  .carousel-step{display:grid;place-items:center;position:absolute;top:50%;width:40px;height:40px;margin-top:-20px;border-radius:50%;background:var(--chip);box-shadow:0 0 0 1px var(--chip-line);font-size:19px;line-height:1;color:var(--ink-2)}
+  .carousel-step.prev{left:10px}.carousel-step.next{right:10px}
+}
+.gallery-tabs{position:relative;width:224px;max-width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:12px auto 0}
+.gallery-tabs a{display:block;text-align:center;padding:10px 6px 14px;font-size:var(--t-small);line-height:1.3;letter-spacing:.16em;text-indent:.16em;color:var(--faint)}
+.gallery-tabs a:first-child{color:var(--ink);font-weight:700}
+.tab-underline{position:absolute;bottom:0;left:0;width:50%;height:2px;pointer-events:none}
+.tab-underline::after{content:'';display:block;width:60px;height:2px;margin-inline:auto;background:var(--ink)}
+.gallery-footer{position:relative;height:38px;min-height:38px;margin-top:8px;width:100%;font-size:var(--t-micro);line-height:1.5;letter-spacing:.06em;color:var(--muted)}
+.gallery-state{position:absolute;inset:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
+.gallery-state a{padding:9px 0}.gallery-state>:first-child{justify-self:start}.gallery-state>:last-child{justify-self:end}
+.gallery-state .count{font-family:var(--serif);font-size:var(--t-micro);letter-spacing:.18em;color:var(--fainter)}
+@supports (animation-timeline:view()) and (animation-range:contain 0% contain 100%){
+  .gallery-fixed{position:sticky;top:var(--gutter);height:var(--panel-h);padding:26px 25px 16px;display:flex;flex-direction:column;align-items:stretch;overflow:clip;isolation:isolate}
+  .gallery-header{display:block;text-align:center;flex:none;margin-bottom:16px}.gallery-footer{display:block;flex:none}.fallback-title{display:none}
+  .gallery-photos{position:relative;flex:1;min-height:0;overflow:hidden;isolation:isolate}
+  .photo-set{position:absolute;inset:0;width:100%;height:100%;padding:0;gap:9px;will-change:opacity;pointer-events:none}
+  .photo-set.studio{opacity:1;z-index:1;animation:gallery-out 1s var(--ease) both;animation-timeline:--gallery;animation-range:contain 0% contain 100%}
+  .photo-set.snap{opacity:0;visibility:hidden;z-index:2;animation:gallery-in 1s var(--ease) both;animation-timeline:--gallery;animation-range:contain 0% contain 100%}
+  .gallery-tabs .studio-tab{animation:studio-ink 1s steps(1,end) both;animation-timeline:--gallery;animation-range:contain 0% contain 100%}
+  .gallery-tabs .snap-tab{animation:snap-ink 1s steps(1,end) both;animation-timeline:--gallery;animation-range:contain 0% contain 100%}
+  .tab-underline{animation:underline-move 1s var(--ease) both;animation-timeline:--gallery;animation-range:contain 0% contain 100%}
+  .gallery-state.studio-state{animation:studio-state 1s steps(1,end) both;animation-timeline:--gallery;animation-range:contain 0% contain 100%}
+  .gallery-state.snap-state{animation:snap-state 1s steps(1,end) both;animation-timeline:--gallery;animation-range:contain 0% contain 100%}
+  .scene-inner{animation:section-fade 1s ease-in-out both;animation-timeline:--section;animation-range:cover 0% cover 100%}
+}
+/* 보이는 앨범만 눌리도록, 전환의 가운데에서 누름 대상을 바꿉니다 */
+@keyframes gallery-out{0%,15%{opacity:1;visibility:visible;pointer-events:auto}49.999%{opacity:.5;visibility:visible;pointer-events:auto}50%{opacity:.5;visibility:visible;pointer-events:none}85%,100%{opacity:0;visibility:hidden;pointer-events:none}}
+@keyframes gallery-in{0%,15%{opacity:0;visibility:hidden;pointer-events:none}49.999%{opacity:.5;visibility:visible;pointer-events:none}50%{opacity:.5;visibility:visible;pointer-events:auto}85%,100%{opacity:1;visibility:visible;pointer-events:auto}}
+@keyframes underline-move{0%,15%{transform:translateX(0)}85%,100%{transform:translateX(100%)}}
+@keyframes studio-ink{0%,49.999%{color:var(--ink);font-weight:700}50%,100%{color:var(--faint);font-weight:400}}
+@keyframes snap-ink{0%,49.999%{color:var(--faint);font-weight:400}50%,100%{color:var(--ink);font-weight:700}}
+@keyframes studio-state{0%,49.999%{opacity:1;visibility:visible}50%,100%{opacity:0;visibility:hidden}}
+@keyframes snap-state{0%,49.999%{opacity:0;visibility:hidden}50%,100%{opacity:1;visibility:visible}}
+@keyframes section-fade{0%,100%{opacity:.12}35%,65%{opacity:1}}
+
+/* 예식 일시 */
+.day{font-family:var(--serif);font-size:var(--t-display);font-weight:400;letter-spacing:.04em;margin-top:var(--after-title);line-height:1.3}
+.time{font-size:var(--t-sub);line-height:1.5;letter-spacing:.1em;text-indent:.1em;margin-top:12px;color:var(--ink-2)}
+.venue{font-size:var(--t-sub);font-weight:600;line-height:1.4;letter-spacing:0}
+.venue-sub{font-size:var(--t-body);line-height:1.5;color:var(--muted);margin-top:6px}
+
+/* 예식 장소 안내 */
+.place{flex:none;font-size:var(--t-sub);font-weight:600;line-height:1.4;margin-top:var(--after-title)}
+.place-note{flex:none;font-size:var(--t-small);line-height:1.5;color:var(--muted);margin-top:5px}
+.address{flex:none;position:relative;display:flex;align-items:center;justify-content:center;gap:2px;font-size:var(--t-body);line-height:1.5;color:var(--ink-3);margin-top:6px;padding-left:36px}
+.copy-btn{display:none;width:36px;height:36px;align-items:center;justify-content:center;color:var(--muted)}
+.js .copy-btn{display:inline-flex}
+html:not(.js) .address{padding-left:0}
+.copy-btn svg{width:17px;height:17px}
+.copy-status{position:absolute;left:50%;top:100%;transform:translate(-50%,-2px);white-space:nowrap;padding:6px 11px;border-radius:999px;background:var(--ink);color:var(--panel);font-size:var(--t-small);line-height:1.3;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s;z-index:4;pointer-events:none}
+.copy-status.is-on{opacity:1;visibility:visible}
+.map{flex:0 1 auto;width:100%;aspect-ratio:340/226;min-height:96px;margin-top:10px;border-radius:12px;border:1px solid var(--hairline);background:var(--map-ground);overflow:hidden}
+.map svg{display:block;width:100%;height:100%;overflow:visible}
+/* 약도: 길 · 역 · 출구 · 예식장 */
+.map text{font-family:var(--sans);font-size:11px;fill:var(--muted)}
+.map .road{fill:var(--map-road)}
+.map .road-name{font-size:10px;letter-spacing:.1em;fill:var(--border)}
+.map .station{fill:var(--map-ground);stroke:var(--ink-3);stroke-width:1.6}
+.map .station-name{font-size:12.5px;font-weight:600;fill:var(--ink-2)}
+.map .exit-mark{fill:var(--map-ground);stroke:var(--muted);stroke-width:1.2}
+.map .walk{fill:none;stroke:var(--ink-2);stroke-width:1.5;stroke-linecap:round;stroke-dasharray:.1 4.4}
+.map .venue-dot{fill:var(--ink)}
+.map .venue-ring{fill:none;stroke:var(--ink);stroke-width:1;opacity:.3}
+.map .venue-name{font-size:14px;font-weight:700;fill:var(--ink)}
+.map-apps{flex:none;display:flex;width:min(100%,290px);margin-top:14px;border:1px solid var(--border);border-radius:999px}
+.map-apps a{flex:1;position:relative;padding:12px 6px;font-size:var(--t-body);line-height:1.4;color:var(--ink-2)}
+.map-apps a+a::before{content:'';position:absolute;left:0;top:50%;height:14px;margin-top:-7px;border-left:1px solid var(--hairline)}
+
+/* 안내사항 */
+.notice-list{display:grid;gap:22px;margin-top:var(--after-title);justify-items:center}
+.notice-item h3{margin:0;font-size:var(--t-sub);font-weight:600;line-height:1.5}
+.notice-item>p{font-size:var(--t-body);line-height:1.8;color:var(--ink-3);margin-top:7px}
+@media(max-height:800px){.notice-list{gap:16px}.notice-item>p{margin-top:5px;line-height:1.6}}
+
+/* 마음 전하실 곳 */
+.accounts{position:relative;width:100%;max-width:330px;display:grid;gap:10px;margin-top:24px;text-align:left}
+.account-group{border:1px solid var(--hairline);border-radius:10px;background:var(--map-ground)}
+.account-group summary{list-style:none;display:flex;align-items:center;justify-content:space-between;padding:14px 18px 14px 16px;font-size:var(--t-sub);line-height:1.4;cursor:pointer;-webkit-tap-highlight-color:transparent;font-weight:600}
+.account-group summary::-webkit-details-marker{display:none}
+.account-group summary::after{content:'';width:8px;height:8px;margin-top:-4px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg)}
+.account-group[open] summary::after{margin-top:4px;transform:rotate(-135deg)}
+.account-group summary:focus-visible{outline:1px solid currentColor;outline-offset:-3px;border-radius:10px}
+.account{padding:0 16px 14px}
+.account-who{font-size:var(--t-body);line-height:1.5;font-weight:500}.account-who span{margin-right:8px;font-size:var(--t-small);color:var(--faint);font-weight:400}
+.account-row{display:flex;align-items:center;justify-content:space-between;min-height:40px;margin-top:8px;padding:2px 2px 2px 12px;border-radius:6px;background:var(--tray);font-size:var(--t-body);line-height:1.4;color:var(--ink-2)}
+
+.account-copy{display:none;flex:none;width:36px;height:36px;align-items:center;justify-content:center;color:var(--muted)}
+.js .account-copy{display:inline-flex}
+.account-copy svg{width:17px;height:17px}
+.accounts .copy-status{top:100%;transform:translate(-50%,8px);z-index:7}
+.account-row+.account-who{margin-top:12px}
+/* 마음 전하실 곳: 신랑측 · 신부측은 한 번에 한쪽만 펼쳐집니다. */
+
+.gift-lead{margin-top:var(--after-title);font-size:var(--t-body);line-height:1.9;color:var(--ink-3)}
+@media(max-height:800px){.gift-lead{line-height:1.75}.accounts{margin-top:18px}.account-group summary{padding-block:12px}.account-row{min-height:38px;margin-top:7px}.account-row+.account-who{margin-top:10px}.account{padding-bottom:12px}}
+@media(max-height:560px){.gift:has(.account-group[open]) .gift-lead{display:none}}
+
+/* 감사 인사 */
+.thanks-lead{font-size:var(--t-body);line-height:1.8;letter-spacing:.04em;color:var(--ink-3)}
+.thanks-title{font-size:var(--t-display);font-weight:400;line-height:1.4;letter-spacing:.14em;text-indent:.14em;margin-top:10px}
+.thanks-names{font-size:var(--t-body);line-height:1.5;letter-spacing:.16em;text-indent:.16em;color:var(--muted)}
+
+/* 오른쪽 점: 화면 바로가기 */
+/* 위쪽 바로가기 메뉴 */
+.top-menu{position:fixed;top:0;left:0;right:0;z-index:11;height:max(var(--gutter),36px);display:flex;justify-content:center;background:var(--page);box-shadow:0 1px 0 var(--hairline)}
+.top-menu-inner{position:relative;width:min(100%,520px);display:flex;align-items:stretch;padding:env(safe-area-inset-top,0px) 14px 0}
+.top-menu a{flex:1;display:flex;align-items:center;justify-content:center;font-size:var(--t-small);line-height:1.4;letter-spacing:.14em;text-indent:.14em;color:var(--faint);transition:color .25s}
+.top-menu a[aria-current]{color:var(--ink);font-weight:700}
+.top-menu a:focus-visible{outline:1px solid currentColor;outline-offset:-4px}
+/* 지금 보는 화면의 항목 아래로 밑줄이 옮겨 갑니다 (--at: 항목 순서) */
+.top-menu-mark{position:absolute;left:14px;bottom:0;width:calc((100% - 28px)/5);height:2px;opacity:0;pointer-events:none;transform:translateX(calc(var(--at,0)*100%));transition:transform .45s var(--ease),opacity .25s}
+.top-menu-mark::after{content:'';display:block;width:26px;height:2px;margin-inline:auto;background:var(--ink)}
+@supports(animation-timeline:scroll(root)){
+}
+
+/* 낮은 화면 */
+@media(max-height:700px){
+  :root{--cover-rest:calc(clamp(20px,6vw,42px) + 173px);--t-display:30px;--t-title:20px;--t-sub:15.5px;--t-body:13.5px;--t-small:12px;--after-title:20px}
+  .cover-script{margin-bottom:calc(var(--rim) + 10px)}.cover-dots{margin-top:calc(var(--rim) + 9px)}.cover-names{margin-top:13px}.cover-date{margin-top:8px}
+  .map-apps{margin-top:10px}.map-apps a{padding:10px 6px}
+  .notice-list{gap:13px}.notice-item>p{margin-top:4px}
+  .gift-lead{line-height:1.7}.accounts{margin-top:12px;gap:8px}.account-group summary{padding:9px 16px 9px 14px}.account{padding:0 14px 10px}.account-row{margin-top:5px;min-height:34px}.account-row+.account-who{margin-top:8px}.account-copy{width:34px;height:34px}
+}
+@media(max-height:620px){
+  :root{--cover-rest:166px;--t-display:27px;--t-title:19px;--t-sub:14.5px;--t-body:13px;--t-small:11.5px;--t-micro:10.5px;--after-title:14px}
+  .scene-inner{padding:22px;padding-bottom:50px}.scene-links{bottom:9px}.rule{margin:18px auto}
+  
+  .cover .scene-inner{--rim:5px}.cover-script{margin-bottom:calc(var(--rim) + 8px)}.cover-dots{margin-top:calc(var(--rim) + 8px)}.cover-names{margin-top:10px}.cover-date{margin-top:5px}
+  .invitation-lead{line-height:1.7}.invitation .copy{margin-top:16px;line-height:2}.parents{margin-top:18px;gap:4px}
+  .gallery-fixed{padding:16px 24px 8px}.gallery-header{margin-bottom:10px}.gallery-tabs{margin-top:5px}.gallery-tabs a{padding:8px 6px 10px}.gallery-footer{margin-top:4px;height:31px;min-height:31px}
+  .time{margin-top:10px}
+  .place-note{margin-top:2px}.address{margin-top:0}.map{margin-top:4px}.map-apps{margin-top:8px}.map-apps a{padding:8px 6px}
+  .notice-list{gap:9px}.notice-item>p{margin-top:2px;line-height:1.55}
+  .gift-lead{line-height:1.6}.accounts{margin-top:10px;gap:6px}.account-group summary{padding:7px 14px 7px 12px}.account{padding:0 12px 8px}.account-row{margin-top:4px;min-height:32px}.account-row+.account-who{margin-top:7px}.account-copy{width:32px;height:32px}
+}
+@media(max-height:430px){
+  :root{--cover-rest:143px;--t-display:22px;--t-title:16px;--t-sub:13px;--t-body:11.5px;--t-small:11px;--t-micro:10px;--after-title:8px}
+  .top-menu{height:max(var(--gutter),24px)}.top-menu-mark,.top-menu-mark::after{height:1.5px}
+  .scene-inner{padding:14px;padding-bottom:38px}.scene-links{bottom:1px}.rule{margin:10px auto}
+  
+  .cover .scene-inner{--rim:4px;--k:0}.cover-script{width:150px;margin-bottom:calc(var(--rim) + 4px)}.cover-dots{margin-top:calc(var(--rim) + 5px);height:4px}.cover-dots i{height:4px}.cover-names{margin-top:5px}.cover-date{margin-top:1px}
+  .invitation-lead{line-height:1.5}.invitation .copy{line-height:1.7;margin-top:8px}.parents{margin-top:8px;gap:0}
+  .gallery-fixed{padding:10px 24px 4px}.gallery-header{margin-bottom:6px}.gallery-tabs{margin-top:2px}.gallery-tabs a{padding:5px 6px 7px}.gallery-footer{height:26px;min-height:26px;margin-top:2px}.photo-card figcaption{right:6px;bottom:6px;padding:4px 6px}
+  .time{margin-top:6px}.venue-sub{margin-top:3px}
+  .place-note{margin-top:0}.copy-btn{height:28px}.map{margin-top:2px;min-height:70px}.map-apps{margin-top:5px}.map-apps a{padding:5px 6px}
+  .notice-list{gap:8px 22px;grid-template-columns:1fr 1fr;align-items:start;width:100%}.notice-item>p{margin-top:1px;line-height:1.5}
+  .gift-lead{line-height:1.5}.gift-lead br{display:none}.accounts{margin-top:6px;gap:6px;max-width:520px;grid-template-columns:1fr 1fr;align-items:start}.account-group summary{padding:5px 12px 5px 10px}.account{padding:0 10px 6px}.account-row{margin-top:2px;min-height:28px}.account-row+.account-who{margin-top:5px}.account-copy{width:30px;height:28px}
+  .thanks-title{margin-top:4px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scene-inner{animation:none!important}.photo-set.studio,.photo-set.snap,.tab-underline{animation-timing-function:steps(1,end)!important}.copy-status,.top-menu-mark,.cover-dots i{transition:none}}
+</style></head><body><main class="site">
+
+<section aria-label="표지" class="scene cover" id="cover"><div class="scene-inner">
+<p class="cover-script"><svg aria-label="We’re getting married!" role="img" viewBox="2.2 -66.7 726.3 102.7" xmlns="http://www.w3.org/2000/svg"><path d="M16.3 4.4Q14.9 4.4 14.8 2.7Q14.7 1 14.5 -0.9Q14.1 -7.5 13.4 -15.2Q12.6 -22.8 11.6 -30.6Q10.6 -38.3 9.5 -45.2Q8.4 -52.2 7.2 -57.4Q6.7 -59.1 5.9 -58.7H5.7Q5.3 -58.7 5.1 -59.1Q4.8 -59.5 5.2 -59.8Q6.9 -60.7 7.9 -61.4Q8.8 -62 9.5 -62.1Q9.8 -62.2 10.2 -62.2Q11.2 -62.2 11.6 -61.4Q11.9 -60.6 12.3 -58.6Q13.8 -50.8 15.1 -41.5Q16.3 -32.1 17.3 -22.7Q18.3 -13.3 18.9 -5.3Q25.9 -16.2 31.7 -26.4Q37.5 -36.6 42.1 -47.4Q43.1 -49.7 43.1 -50.6Q43.1 -51.6 42.5 -51.9Q42 -52.1 42 -53Q42 -53.7 42.7 -54.8Q43.3 -55.9 44.2 -56.8Q45.1 -57.7 45.8 -57.7Q46.3 -57.7 46.6 -57.4Q46.9 -57 47 -56.6Q52.1 -44 55.9 -30.7Q59.7 -17.4 61.6 -4.9Q61.7 -4.5 61.9 -4.5Q62.3 -4.5 62.9 -6.2Q65.2 -11.8 68.1 -18.4Q70.9 -25 73.9 -31.6Q76.9 -38.2 79.7 -44.2Q82.5 -50.1 84.8 -54.5Q87.1 -59 88.5 -61.2Q89.8 -63.1 90.4 -63.1Q91.2 -63.1 91.3 -62.4Q91.5 -61.6 91.5 -61.2Q91.5 -60.2 91.2 -59.2Q90.8 -58.3 90.2 -57.3Q89 -55.2 86.9 -51.2Q84.8 -47.1 82.2 -41.9Q79.6 -36.6 76.9 -30.9Q74.2 -25.2 71.7 -19.7Q69.1 -14.1 67.1 -9.4Q65 -4.6 63.8 -1.4Q63.3 0 62.1 1.5Q60.9 3 59.2 3Q57.6 3 57.4 1.4Q57.2 -0.1 57.2 -1.2Q57.2 -2.7 56.6 -6.1Q56 -9.5 55 -14.1Q54 -18.6 52.8 -23.6Q51.5 -28.6 50.2 -33.2Q48.8 -37.8 47.6 -41.3Q46.3 -44.8 45.2 -46.4Q41 -38.2 37.3 -31.1Q33.6 -23.9 29.8 -17.1Q26 -10.2 21.5 -2.7Q20 -0.2 19.5 1.4Q19 2.9 18.5 3.7Q17.9 4.4 16.3 4.4ZM104.3 -22.1Q103.8 -22.1 103.8 -22.6Q103.8 -22.9 103.9 -23.1Q104.5 -24.7 104.8 -26.2Q105.2 -27.6 105.2 -29.2Q105.2 -29.8 105.2 -30.9Q105.1 -31.9 104.8 -32.8Q104.4 -33.7 103.5 -33.7Q103.1 -33.7 102.8 -33.7Q102.5 -33.6 102.1 -33.6Q101.1 -33.6 101.1 -34.4Q101.1 -34.8 102.1 -35.1Q103 -35.4 104.1 -35.6Q105.2 -35.8 105.6 -35.8Q108.1 -35.8 108.8 -34Q109.4 -32.1 109.4 -30.1Q109.4 -28.2 108.8 -26.1Q108.1 -24 106.4 -22.9Q106 -22.6 105.4 -22.4Q104.8 -22.1 104.3 -22.1ZM89.4 0.7Q86.5 0.7 85.3 -0.7Q84.2 -2.1 84.2 -4.8Q84.2 -7.8 84.9 -10.8Q85.6 -13.8 86.6 -16.6L85.7 -16.3Q85.2 -16.6 85.2 -17.3Q85.2 -18.2 86.1 -19.1Q86.9 -19.9 87.8 -20Q88.4 -21.5 89.5 -23.9Q90.6 -26.3 92.1 -28.7Q93.5 -31.1 95.3 -32.7Q97.1 -34.3 99.2 -34.3Q100.1 -34.3 100.1 -33.5Q100.1 -33.2 99.7 -32.8Q99.3 -32.3 99.1 -32.1Q97.8 -30.9 96.6 -28.8Q95.4 -26.6 94.4 -24.4Q93.4 -22.1 92.7 -20.4Q95.5 -20.8 98.2 -21Q101 -21.2 103.8 -21.2Q104.1 -21.2 105.3 -21.2Q106.5 -21.1 108 -21Q109.5 -20.8 110.6 -20.5Q111.6 -20.2 111.6 -19.7Q111.6 -19.3 111.2 -19.2Q110.7 -19.1 110.5 -19.1Q109.2 -19.1 108 -19.3Q106.8 -19.5 105.5 -19.5Q102.1 -19.5 98.6 -19Q95.1 -18.5 91.7 -17.8Q90.7 -15.2 89.8 -11.9Q88.8 -8.6 88.8 -5.7Q88.8 -4.1 89.4 -2.7Q90 -1.2 91.9 -1.2Q94.6 -1.2 97.1 -3.4Q99.5 -5.5 101.6 -8.2Q103.7 -11 105.1 -12.8H105.2Q105.6 -12.8 105.7 -12.4Q105.7 -12 105.7 -11.8Q105.7 -10.1 104.9 -8.7Q104.1 -7.2 102.9 -6Q100.2 -3.5 96.8 -1.4Q93.3 0.7 89.4 0.7ZM123.2 -42.1Q123 -42.1 123 -42.3Q123 -43 124.2 -45.1Q125.4 -47.2 127 -50Q128.5 -52.8 129.6 -55.7Q130.6 -58.6 130.2 -61Q130.7 -61.6 131.6 -61.6Q132.5 -61.6 134.1 -60.8Q135.7 -59.9 135.7 -58.8Q135.7 -58.6 135.5 -58.4Q134.7 -56.1 133 -53.5Q131.3 -50.9 129.3 -48.5Q127.3 -46.1 125.6 -44.3Q125.3 -43.9 124.6 -43.1Q123.8 -42.3 123.4 -42.1ZM132.8 1.8Q132 1.8 131.8 1.2Q132.2 0.3 132.6 -0.6Q133 -1.5 133.3 -2.5Q135.1 -7.8 136.6 -13.2Q138 -18.6 139.4 -24L140.2 -27.1Q140.2 -27.4 139.5 -27.4Q138.8 -27.3 138.7 -27.6Q139.4 -29.4 139.9 -31.2Q140.5 -33.1 141.2 -34.9Q141.5 -35.7 143.1 -36.4Q144.7 -37.1 145.5 -37.1Q146.9 -37.1 146.9 -35.8Q146.9 -35.1 146.2 -33Q145.6 -30.8 144.6 -28Q143.7 -25.1 142.6 -22.2Q141.6 -19.2 140.8 -16.8Q139.9 -14.3 139.5 -13Q141.3 -16.6 143.8 -20.8Q146.3 -25 149.3 -28.8Q152.3 -32.6 155.7 -34.8Q156.8 -35.5 157.7 -35.5Q159.8 -35.5 160.8 -33.4Q161.8 -31.2 161.8 -29.5Q161.8 -28.9 161.5 -27.7Q161.2 -26.4 160.6 -25.4Q160.1 -24.3 159.3 -24.3Q158.7 -24.3 158.5 -25.2Q158.3 -26.2 158.1 -27.5Q157.9 -28.7 157.4 -29.7Q156.9 -30.6 155.8 -30.6Q154.2 -30.6 152.2 -28.7Q150.2 -26.7 148.1 -23.7Q146 -20.7 144.1 -17.4Q142.1 -14 140.6 -11.2Q139.2 -8.4 138.6 -6.9Q138.7 -6.6 138.7 -6Q138.7 -4.9 138.2 -3.5Q137.8 -2 137.3 -0.9Q137.3 -0.3 136.4 0.3Q135.6 0.9 134.5 1.4Q133.4 1.8 132.8 1.8ZM184.1 -22.1Q183.6 -22.1 183.6 -22.6Q183.6 -22.9 183.7 -23.1Q184.3 -24.7 184.7 -26.2Q185 -27.6 185 -29.2Q185 -29.8 184.9 -30.9Q184.9 -31.9 184.6 -32.8Q184.2 -33.7 183.3 -33.7Q182.9 -33.7 182.6 -33.7Q182.3 -33.6 181.9 -33.6Q180.9 -33.6 180.9 -34.4Q180.9 -34.8 181.9 -35.1Q182.8 -35.4 183.9 -35.6Q185 -35.8 185.4 -35.8Q187.9 -35.8 188.6 -34Q189.2 -32.1 189.2 -30.1Q189.2 -28.2 188.6 -26.1Q187.9 -24 186.2 -22.9Q185.8 -22.6 185.2 -22.4Q184.6 -22.1 184.1 -22.1ZM169.2 0.7Q166.3 0.7 165.2 -0.7Q164 -2.1 164 -4.8Q164 -7.8 164.7 -10.8Q165.4 -13.8 166.4 -16.6L165.5 -16.3Q165 -16.6 165 -17.3Q165 -18.2 165.8 -19.1Q166.7 -19.9 167.6 -20Q168.2 -21.5 169.3 -23.9Q170.4 -26.3 171.9 -28.7Q173.3 -31.1 175.1 -32.7Q176.9 -34.3 179 -34.3Q179.9 -34.3 179.9 -33.5Q179.9 -33.2 179.5 -32.8Q179.1 -32.3 178.9 -32.1Q177.6 -30.9 176.4 -28.8Q175.2 -26.6 174.2 -24.4Q173.2 -22.1 172.5 -20.4Q175.3 -20.8 178.1 -21Q180.8 -21.2 183.6 -21.2Q183.9 -21.2 185.1 -21.2Q186.3 -21.1 187.8 -21Q189.3 -20.8 190.4 -20.5Q191.4 -20.2 191.4 -19.7Q191.4 -19.3 190.9 -19.2Q190.5 -19.1 190.3 -19.1Q189 -19.1 187.8 -19.3Q186.6 -19.5 185.3 -19.5Q181.9 -19.5 178.4 -19Q174.9 -18.5 171.5 -17.8Q170.5 -15.2 169.6 -11.9Q168.6 -8.6 168.6 -5.7Q168.6 -4.1 169.2 -2.7Q169.8 -1.2 171.7 -1.2Q174.4 -1.2 176.9 -3.4Q179.3 -5.5 181.4 -8.2Q183.5 -11 184.9 -12.8H185Q185.4 -12.8 185.4 -12.4Q185.5 -12 185.5 -11.8Q185.5 -10.1 184.7 -8.7Q183.9 -7.2 182.7 -6Q180 -3.5 176.6 -1.4Q173.1 0.7 169.2 0.7ZM211.9 33.2Q207.6 33.2 204.3 31.1Q201 29 199.3 25Q198.6 23.3 198.1 21.4Q197.6 19.5 197.6 17.6Q197.6 17 197.8 15.5Q198.1 14 198.9 14Q199.5 14 199.6 14.9Q199.7 15.8 199.7 16.2Q199.7 18.7 200.8 21.1Q201.9 23.5 203.2 25.5Q204.7 27.8 206.9 29.7Q209.1 31.6 212 31.6Q215.9 31.6 219.2 28.9Q222.5 26.2 225.2 21.8Q228 17.3 230.2 11.9Q232.3 6.5 233.9 1Q235.4 -4.5 236.5 -9.2Q237.6 -14 238.1 -17Q237 -15.3 234.8 -12.4Q232.5 -9.5 229.8 -6.5Q227 -3.5 224.3 -1.4Q221.6 0.6 219.6 0.6Q218.1 0.6 217.8 -0.4Q217.4 -1.5 217.4 -2.8Q217.4 -5.8 218.3 -9.2Q219.2 -12.5 220.6 -15.8Q221.9 -19.1 223.2 -21.7Q223.7 -22.8 224.8 -24.8Q225.8 -26.8 227.2 -28.9Q228.6 -30.9 230.2 -32.3Q231.8 -33.7 233.3 -33.5L233.7 -33.7Q234.2 -34.2 234.8 -34.4Q235.4 -34.6 236.1 -34.6Q237.9 -34.6 239.7 -34Q241.5 -33.3 243.1 -33.3Q243.6 -33.3 244.5 -34.1Q245.4 -34.8 246.4 -35.5Q247.3 -36.2 248 -36.2Q248.4 -36.2 248.4 -35.6Q248.4 -34.4 247.8 -33.3Q246.1 -30.2 245 -26.5Q243.9 -22.8 242.9 -19.3Q241.6 -14.6 240.4 -9.8Q239.3 -5 238 -0.2Q236.4 5.7 234.2 11.8Q232 17.9 228.2 22.9Q225.2 26.9 220.8 30.1Q216.5 33.2 211.9 33.2ZM222.4 -3.4Q222.9 -3.4 224.1 -4.5Q225.3 -5.5 226.9 -7.1Q228.5 -8.7 230.1 -10.4Q231.6 -12.1 232.6 -13.4Q233.9 -15 235.6 -17.4Q237.2 -19.8 238.7 -22.4Q240.2 -24.9 241.1 -27.2Q242.1 -29.4 242.1 -30.7Q242.1 -31.4 241.9 -31.6Q241.7 -31.7 241.3 -31.7Q240.3 -31.7 239.2 -31.9Q238.2 -32.1 237.1 -32.1Q235.8 -32.1 234.3 -31.6Q233.1 -31.2 231.6 -29.1Q230.1 -26.9 228.9 -24.6Q227.7 -22.2 227.1 -21.1Q226.1 -19.1 224.8 -16.3Q223.6 -13.5 222.7 -10.7Q221.8 -7.8 221.8 -5.5Q221.8 -5.3 221.9 -4.4Q222 -3.4 222.4 -3.4ZM270.7 -22.1Q270.2 -22.1 270.2 -22.6Q270.2 -22.9 270.3 -23.1Q270.9 -24.7 271.2 -26.2Q271.6 -27.6 271.6 -29.2Q271.6 -29.8 271.6 -30.9Q271.5 -31.9 271.1 -32.8Q270.8 -33.7 269.9 -33.7Q269.5 -33.7 269.2 -33.7Q268.9 -33.6 268.5 -33.6Q267.5 -33.6 267.5 -34.4Q267.5 -34.8 268.5 -35.1Q269.4 -35.4 270.5 -35.6Q271.6 -35.8 272 -35.8Q274.5 -35.8 275.1 -34Q275.8 -32.1 275.8 -30.1Q275.8 -28.2 275.1 -26.1Q274.5 -24 272.8 -22.9Q272.4 -22.6 271.8 -22.4Q271.2 -22.1 270.7 -22.1ZM255.8 0.7Q252.9 0.7 251.8 -0.7Q250.6 -2.1 250.6 -4.8Q250.6 -7.8 251.3 -10.8Q252 -13.8 253 -16.6L252.1 -16.3Q251.6 -16.6 251.6 -17.3Q251.6 -18.2 252.5 -19.1Q253.3 -19.9 254.2 -20Q254.8 -21.5 255.9 -23.9Q257 -26.3 258.5 -28.7Q259.9 -31.1 261.7 -32.7Q263.5 -34.3 265.6 -34.3Q266.5 -34.3 266.5 -33.5Q266.5 -33.2 266.1 -32.8Q265.7 -32.3 265.5 -32.1Q264.2 -30.9 263 -28.8Q261.8 -26.6 260.8 -24.4Q259.8 -22.1 259.1 -20.4Q261.9 -20.8 264.7 -21Q267.4 -21.2 270.2 -21.2Q270.5 -21.2 271.7 -21.2Q272.9 -21.1 274.4 -21Q275.9 -20.8 277 -20.5Q278 -20.2 278 -19.7Q278 -19.3 277.6 -19.2Q277.1 -19.1 276.9 -19.1Q275.6 -19.1 274.4 -19.3Q273.2 -19.5 271.9 -19.5Q268.5 -19.5 265 -19Q261.5 -18.5 258.1 -17.8Q257.1 -15.2 256.2 -11.9Q255.2 -8.6 255.2 -5.7Q255.2 -4.1 255.8 -2.7Q256.4 -1.2 258.3 -1.2Q261 -1.2 263.5 -3.4Q265.9 -5.5 268 -8.2Q270.1 -11 271.5 -12.8H271.6Q272 -12.8 272.1 -12.4Q272.1 -12 272.1 -11.8Q272.1 -10.1 271.3 -8.7Q270.5 -7.2 269.3 -6Q266.6 -3.5 263.2 -1.4Q259.7 0.7 255.8 0.7ZM284.2 -0.1Q283.4 -0.1 282.7 -0.6Q281.9 -1.1 281.9 -2.1Q281.9 -2.9 282.2 -3.9Q282.5 -4.8 282.6 -5.5Q284.3 -12.1 286.2 -18.7Q288.2 -25.2 290.1 -31.7H287.3Q287 -31.7 286.7 -31.7Q286.4 -31.6 286.1 -31.6H285.7Q285.6 -31.6 285.6 -31.6Q285.6 -31.5 285.6 -31.5Q285 -31.8 285 -32.4Q285 -32.9 285.2 -33.2Q285.5 -33.5 285.8 -33.7Q286.3 -34.2 287.1 -34.3Q287.8 -34.4 288.5 -34.4Q289.1 -34.4 289.8 -34.4Q290.4 -34.3 291 -34.3Q291.3 -35.2 291.8 -36.9Q292.3 -38.5 292.7 -40.2Q293.1 -41.9 293.1 -42.7Q293.1 -43.2 292.5 -43.1Q291.8 -43 291.7 -43.3Q292.4 -45.1 293 -47Q293.5 -48.8 294 -50.7Q294.2 -51.6 295.5 -52.2Q296.8 -52.9 297.7 -52.9Q298.6 -52.9 298.9 -52.4Q299.2 -51.8 299.2 -51Q299.2 -49.9 298.6 -47.6Q298 -45.3 297.2 -42.7Q296.4 -40 295.7 -37.7Q294.9 -35.4 294.5 -34.3H305.7Q305.8 -34.3 306.1 -34Q306.1 -33.6 304.8 -33.4Q303.4 -33.1 303.2 -33.1Q300.9 -32.7 298.5 -32.5Q296.1 -32.2 293.7 -32Q293.1 -30.1 292 -26.6Q290.8 -23.1 289.6 -19.1Q288.3 -15.1 287.4 -11.7Q286.5 -8.2 286.5 -6.5Q286.5 -5.6 286.9 -4.7Q287.2 -3.7 288.3 -3.7Q289.8 -3.7 291.5 -4.8Q293.1 -5.9 294.7 -7.3Q296.2 -8.7 297.3 -9.8Q298.4 -10.9 298.8 -10.9Q299.3 -10.9 299.3 -10.2Q299.3 -10 299.2 -9.3Q299.2 -8.6 298.7 -8.6Q297.7 -7.6 295.9 -6.2Q294 -4.7 291.9 -3.4Q289.7 -2 287.7 -1.1Q285.6 -0.1 284.2 -0.1ZM305.7 -0.1Q304.9 -0.1 304.2 -0.6Q303.4 -1.1 303.4 -2.1Q303.4 -2.9 303.7 -3.9Q304 -4.8 304.1 -5.5Q305.8 -12.1 307.8 -18.7Q309.7 -25.2 311.6 -31.7H308.8Q308.5 -31.7 308.2 -31.7Q307.9 -31.6 307.6 -31.6H307.2Q307.1 -31.6 307.1 -31.6Q307.1 -31.5 307.1 -31.5Q306.5 -31.8 306.5 -32.4Q306.5 -32.9 306.8 -33.2Q307 -33.5 307.3 -33.7Q307.8 -34.2 308.6 -34.3Q309.3 -34.4 310 -34.4Q310.6 -34.4 311.2 -34.4Q311.9 -34.3 312.5 -34.3Q312.8 -35.2 313.3 -36.9Q313.8 -38.5 314.2 -40.2Q314.6 -41.9 314.6 -42.7Q314.6 -43.2 314 -43.1Q313.3 -43 313.2 -43.3Q313.9 -45.1 314.5 -47Q315 -48.8 315.5 -50.7Q315.7 -51.6 317 -52.2Q318.3 -52.9 319.2 -52.9Q320.1 -52.9 320.4 -52.4Q320.7 -51.8 320.7 -51Q320.7 -49.9 320.1 -47.6Q319.5 -45.3 318.7 -42.7Q317.9 -40 317.2 -37.7Q316.4 -35.4 316 -34.3H327.2Q327.3 -34.3 327.6 -34Q327.6 -33.6 326.2 -33.4Q324.9 -33.1 324.7 -33.1Q322.4 -32.7 320 -32.5Q317.6 -32.2 315.2 -32Q314.6 -30.1 313.5 -26.6Q312.3 -23.1 311.1 -19.1Q309.8 -15.1 308.9 -11.7Q308 -8.2 308 -6.5Q308 -5.6 308.4 -4.7Q308.7 -3.7 309.8 -3.7Q311.3 -3.7 313 -4.8Q314.6 -5.9 316.2 -7.3Q317.7 -8.7 318.8 -9.8Q319.9 -10.9 320.3 -10.9Q320.8 -10.9 320.8 -10.2Q320.8 -10 320.8 -9.3Q320.7 -8.6 320.2 -8.6Q319.2 -7.6 317.4 -6.2Q315.5 -4.7 313.4 -3.4Q311.2 -2 309.2 -1.1Q307.1 -0.1 305.7 -0.1ZM334.6 -39.6Q334.2 -39.6 333.9 -40.4Q333.5 -41.2 333.4 -42.2Q333.2 -43.1 333.2 -43.5Q333.2 -43.7 333.2 -44.1Q333.3 -44.4 333.6 -44.5Q335.3 -44.7 336.9 -45.1Q338.4 -45.5 340 -46Q340.2 -46.1 340.7 -46.1Q341.5 -46.1 341.5 -45.2Q341.5 -43.2 339.6 -41.9Q338.5 -41.2 337.2 -40.4Q336 -39.6 334.6 -39.6ZM324.8 0.7Q323.3 0.7 323.3 -0.9Q323.3 -2.6 323.9 -5.3Q324.5 -8.1 325.3 -10.9Q326.1 -13.7 326.5 -15.3Q326.6 -15.7 327.1 -17.5Q327.6 -19.2 328.2 -21.3Q328.8 -23.4 329.2 -25.1Q329.7 -26.7 329.7 -27Q329.7 -27.5 329.2 -27.9Q328.6 -28.3 328.6 -28.8Q328.6 -29.1 328.7 -29.4Q328.8 -29.7 328.9 -29.9Q329.2 -30.4 330.4 -31.2Q331.6 -32 333 -32.7Q334.3 -33.3 334.8 -33.3Q335.1 -33.3 335.2 -33.2Q335.3 -33 335.3 -32.5Q335.3 -31.6 334.9 -29.8Q334.4 -28 333.8 -25.9Q333.1 -23.7 332.5 -21.9Q331.9 -20.1 331.6 -19.2Q331.1 -17.7 330.2 -14.9Q329.3 -12.1 328.6 -9.3Q327.9 -6.5 327.9 -4.9Q327.9 -4.7 328 -4.1Q328.1 -3.4 328.5 -3.4Q329 -3.4 330.4 -4.2Q331.7 -5.1 333.2 -5.9Q334.7 -6.7 335.5 -6.7Q335.9 -6.7 336 -6.5Q336 -6.1 334.7 -5.2Q333.4 -4.2 332 -3.2Q330.5 -2.3 330 -1.8Q329 -0.9 327.6 -0.1Q326.2 0.7 324.8 0.7ZM341 1.8Q340.2 1.8 340.2 1.2L341.5 -2.6Q342 -3.9 342.1 -5.2Q342.3 -6.4 342.7 -7.7Q343.3 -10.3 344 -12.9Q344.7 -15.5 345.5 -18Q345.8 -18.9 346.3 -20.6Q346.8 -22.3 347.2 -24.1Q347.7 -25.8 347.7 -26.7Q347.7 -27.2 347 -27.1Q346.4 -27 346.3 -27.3Q347 -29.1 347.5 -31Q348 -32.9 348.7 -34.7Q349 -35.5 350.3 -36.2Q351.6 -37 352.4 -37Q353.8 -37 353.8 -35.2Q353.8 -33.6 353 -30.3Q352.2 -27 350.9 -23.1Q349.7 -19.2 348.5 -15.6Q347.4 -11.9 346.6 -9.6Q349.8 -12.6 353 -16.2Q356.2 -19.8 358.9 -23.5Q361.5 -27.1 363 -30.1Q363 -31.2 364.4 -31.6Q365.9 -32 366.7 -31.8Q367.1 -32 367.3 -32Q368.2 -32 368.4 -30.6Q368.7 -29.3 368.7 -28.7Q368.7 -27.6 368.4 -25.7Q368.2 -23.7 367 -23.1Q366.9 -22.3 366.9 -21.5Q366.9 -20.6 366.9 -19.8Q366.9 -18.6 367 -15.9Q367.2 -13.1 367.7 -10.1Q368.2 -7.1 369.3 -5Q370.4 -2.8 372.3 -2.8Q374.1 -2.8 375.5 -3.8Q376.8 -4.8 377.8 -6.1Q378.8 -7.4 379.4 -8.4Q380 -9.4 380.3 -9.4Q380.8 -9.4 380.8 -8.8Q380.8 -7.4 379.4 -5.4Q377.9 -3.4 376.9 -2.4Q375.8 -1.2 374.3 -0.3Q372.8 0.6 371.1 0.6Q368.1 0.6 366.4 -1.6Q364.7 -3.7 363.9 -6.8Q363 -10 362.8 -13.2Q362.5 -16.5 362.5 -18.6Q362.5 -20.5 362.6 -22.3Q362.6 -24.1 362.7 -25.9Q361.1 -23.1 359 -20.5Q356.9 -17.9 354.9 -15.4Q351.9 -12 349 -8Q348.5 -7.3 348.1 -6.4Q347.6 -5.4 346.9 -4.7L346.7 -4.5Q346 -2.6 345.8 -1.6Q345.6 -0.6 343.8 0.6Q343.2 1 342.5 1.4Q341.8 1.8 341 1.8ZM374.1 33.2Q369.8 33.2 366.5 31.1Q363.2 29 361.5 25Q360.8 23.3 360.3 21.4Q359.8 19.5 359.8 17.6Q359.8 17 360.1 15.5Q360.3 14 361.1 14Q361.7 14 361.8 14.9Q361.9 15.8 361.9 16.2Q361.9 18.7 363 21.1Q364.1 23.5 365.4 25.5Q366.9 27.8 369.1 29.7Q371.3 31.6 374.2 31.6Q378.1 31.6 381.4 28.9Q384.7 26.2 387.5 21.8Q390.2 17.3 392.4 11.9Q394.5 6.5 396.1 1Q397.6 -4.5 398.7 -9.2Q399.8 -14 400.3 -17Q399.2 -15.3 397 -12.4Q394.7 -9.5 392 -6.5Q389.2 -3.5 386.5 -1.4Q383.8 0.6 381.8 0.6Q380.3 0.6 380 -0.4Q379.6 -1.5 379.6 -2.8Q379.6 -5.8 380.5 -9.2Q381.4 -12.5 382.8 -15.8Q384.1 -19.1 385.4 -21.7Q385.9 -22.8 387 -24.8Q388 -26.8 389.4 -28.9Q390.8 -30.9 392.4 -32.3Q394 -33.7 395.5 -33.5L395.9 -33.7Q396.4 -34.2 397 -34.4Q397.6 -34.6 398.3 -34.6Q400.1 -34.6 401.9 -34Q403.7 -33.3 405.3 -33.3Q405.8 -33.3 406.7 -34.1Q407.6 -34.8 408.6 -35.5Q409.5 -36.2 410.2 -36.2Q410.6 -36.2 410.6 -35.6Q410.6 -34.4 410 -33.3Q408.3 -30.2 407.2 -26.5Q406.1 -22.8 405.1 -19.3Q403.8 -14.6 402.7 -9.8Q401.5 -5 400.2 -0.2Q398.6 5.7 396.4 11.8Q394.2 17.9 390.4 22.9Q387.4 26.9 383.1 30.1Q378.7 33.2 374.1 33.2ZM384.6 -3.4Q385.1 -3.4 386.3 -4.5Q387.5 -5.5 389.1 -7.1Q390.7 -8.7 392.3 -10.4Q393.8 -12.1 394.8 -13.4Q396.1 -15 397.8 -17.4Q399.4 -19.8 400.9 -22.4Q402.4 -24.9 403.4 -27.2Q404.3 -29.4 404.3 -30.7Q404.3 -31.4 404.1 -31.6Q403.9 -31.7 403.5 -31.7Q402.5 -31.7 401.5 -31.9Q400.4 -32.1 399.3 -32.1Q398 -32.1 396.5 -31.6Q395.3 -31.2 393.8 -29.1Q392.3 -26.9 391.1 -24.6Q389.9 -22.2 389.3 -21.1Q388.3 -19.1 387.1 -16.3Q385.8 -13.5 384.9 -10.7Q384 -7.8 384 -5.5Q384 -5.3 384.1 -4.4Q384.2 -3.4 384.6 -3.4ZM434.8 4.2Q433.3 4.2 433.3 2.5Q433.3 1.6 434 -0.4Q434.6 -2.4 435.4 -4.4Q436.1 -6.4 436.5 -7.3Q437.3 -9.4 439.3 -13.9Q441.3 -18.5 443.9 -24.4Q446.5 -30.3 449.3 -36.6Q452.1 -42.8 454.6 -48.3Q457.2 -53.8 459.1 -57.4V-58.1Q459.1 -60.1 461.3 -60.1Q462.8 -60.1 463.9 -59Q464.1 -58.8 464.1 -58.1Q464.1 -57.4 464.1 -57.2Q464.1 -56.2 464 -55.2Q463.9 -54.3 463.8 -53.4Q463.3 -47.6 463 -42.2Q462.6 -36.7 462.6 -31.9Q462.6 -21.8 464.2 -15.4Q465.9 -9.1 469.6 -9.1Q471.4 -9.1 473.8 -11.4Q476.1 -13.6 478.7 -17.4Q481.2 -21.1 483.8 -25.5Q486.4 -29.8 488.7 -34.1Q490.9 -38.4 492.6 -41.9Q494.2 -45.3 495 -47.1L497.8 -53.4Q499.3 -56.8 499.9 -58.6Q500.5 -60.3 501.3 -61Q502.1 -61.7 504.2 -61.7H504.6Q505.3 -61.7 505.9 -61.6Q506.5 -61.4 506.3 -60.7Q504.2 -55.1 502.7 -48.2Q501.1 -41.4 500.2 -34.2Q499.4 -27 499.4 -20.1Q499.4 -14.9 500 -10.1Q500.5 -5.3 501.7 -1.5Q501.8 -1.2 501.8 -0.7Q501.8 0.3 501.1 0.7Q500.3 1.1 499.5 1.1Q498.6 1.1 497.7 -0.2Q496.8 -1.5 496.3 -4Q495.9 -5.9 495.6 -10.1Q495.3 -14.3 495.3 -20.6Q495.3 -33.4 497.9 -45.9Q493.9 -37.8 489.8 -30.4Q485.7 -23 481.8 -17.3Q477.8 -11.6 474.1 -8.3Q470.5 -5 467.2 -5Q464 -5 462.1 -9.1Q460.1 -13.2 459.2 -19.9Q458.3 -26.6 458.3 -34.3Q458.3 -38.9 458.6 -43.6Q458.9 -48.3 459.4 -52.6Q458.4 -50.2 456.2 -45.2Q454.1 -40.2 451.4 -33.8Q448.6 -27.4 445.8 -20.6Q442.9 -13.8 440.5 -7.8Q438.1 -1.7 436.7 2.6Q436.3 4.2 434.8 4.2ZM541.9 0.7Q539.1 0.7 537.7 -1.3Q536.3 -3.3 535.9 -6Q535.4 -8.6 535.4 -10.7Q535.4 -12.8 535.7 -14.9Q535.9 -16.9 536.2 -18.9Q535.2 -17.6 533.4 -15.2Q531.6 -12.9 529.3 -10.2Q527 -7.4 524.6 -5Q522.2 -2.5 520 -0.9Q517.7 0.6 516.1 0.6Q514.7 0.6 514.4 -0.7Q514 -2 514 -3Q514 -7.5 515.8 -12.5Q517.6 -17.5 519.5 -21.5Q520 -22.6 521 -24.5Q522 -26.4 523.4 -28.4Q524.7 -30.4 526.2 -31.7Q527.7 -33 529.2 -32.8Q530.3 -33.5 531.4 -34Q532.4 -34.6 533.7 -34.6Q534.5 -34.6 536.4 -34.1Q538.2 -33.6 539 -33.4Q539.4 -34.2 540.2 -34.6Q541 -35 541.8 -35Q542.6 -35 542.9 -34.9Q543.3 -35.1 543.5 -35.1Q544.1 -35.1 544.3 -34.2Q544.5 -33.4 544.5 -32.9Q544.5 -31.6 544.2 -30.6Q543.9 -29.6 543.4 -28.4Q543 -27.4 542.8 -26.6Q542.5 -25.7 541.6 -25Q540.9 -21.4 540.6 -17.8Q540.2 -14.1 540.2 -10.4Q540.2 -9.1 540.4 -7.3Q540.5 -5.5 541.2 -4.1Q542 -2.7 543.6 -2.7Q546.1 -2.7 548 -4.6Q550 -6.4 551.3 -8.1Q551.5 -8.4 551.8 -8.8Q552.1 -9.1 552.5 -9.3L552.8 -8.7Q552.8 -7.7 551.8 -6.3Q550.8 -4.9 549.6 -3.7Q548.4 -2.4 547.6 -1.8Q546.4 -0.8 545 -0Q543.5 0.7 541.9 0.7ZM519.5 -3.5Q520.1 -3.5 520.8 -4Q521.5 -4.5 521.9 -4.9Q526.6 -9 530.2 -14.1Q533.9 -19.2 536.6 -24.7Q536.9 -25.2 537.2 -25.8Q537.5 -26.4 537.6 -27Q537.8 -27.8 538 -28.8Q538.2 -29.7 538.3 -30.5Q538.2 -31 537.2 -31.4Q536.2 -31.8 535.1 -32.1Q533.9 -32.3 533.4 -32.3Q531.5 -32.3 530 -30.8Q528.6 -29.2 527.6 -27.8Q526.4 -26 524.9 -23.1Q523.3 -20.2 521.9 -17Q520.4 -13.7 519.5 -10.7Q518.5 -7.7 518.5 -5.6Q518.5 -5.1 518.7 -4.3Q518.8 -3.5 519.5 -3.5ZM551.2 1.8Q550.4 1.8 550.2 1.2Q550.6 0.3 551 -0.6Q551.4 -1.5 551.7 -2.5Q553.5 -7.8 555 -13.2Q556.4 -18.6 557.8 -24L558.6 -27.1Q558.6 -27.4 557.9 -27.4Q557.2 -27.3 557.1 -27.6Q557.8 -29.4 558.3 -31.2Q558.9 -33.1 559.6 -34.9Q559.9 -35.7 561.5 -36.4Q563.1 -37.1 563.9 -37.1Q565.3 -37.1 565.3 -35.8Q565.3 -35.1 564.6 -33Q564 -30.8 563 -28Q562.1 -25.1 561 -22.2Q560 -19.2 559.1 -16.8Q558.3 -14.3 557.9 -13Q559.7 -16.6 562.2 -20.8Q564.7 -25 567.7 -28.8Q570.7 -32.6 574.1 -34.8Q575.2 -35.5 576.1 -35.5Q578.2 -35.5 579.2 -33.4Q580.2 -31.2 580.2 -29.5Q580.2 -28.9 579.9 -27.7Q579.6 -26.4 579 -25.4Q578.5 -24.3 577.7 -24.3Q577.1 -24.3 576.9 -25.2Q576.7 -26.2 576.5 -27.5Q576.3 -28.7 575.8 -29.7Q575.3 -30.6 574.2 -30.6Q572.6 -30.6 570.6 -28.7Q568.6 -26.7 566.5 -23.7Q564.4 -20.7 562.5 -17.4Q560.5 -14 559 -11.2Q557.6 -8.4 557 -6.9Q557.1 -6.6 557.1 -6Q557.1 -4.9 556.7 -3.5Q556.2 -2 555.7 -0.9Q555.7 -0.3 554.9 0.3Q554 0.9 552.9 1.4Q551.8 1.8 551.2 1.8ZM580.1 1.8Q579.3 1.8 579.1 1.2Q579.5 0.3 579.9 -0.6Q580.3 -1.5 580.6 -2.5Q582.4 -7.8 583.8 -13.2Q585.3 -18.6 586.7 -24L587.5 -27.1Q587.5 -27.4 586.8 -27.4Q586.1 -27.3 586 -27.6Q586.7 -29.4 587.2 -31.2Q587.8 -33.1 588.5 -34.9Q588.8 -35.7 590.4 -36.4Q592 -37.1 592.8 -37.1Q594.2 -37.1 594.2 -35.8Q594.2 -35.1 593.5 -33Q592.9 -30.8 592 -28Q591 -25.1 590 -22.2Q588.9 -19.2 588 -16.8Q587.2 -14.3 586.8 -13Q588.6 -16.6 591.1 -20.8Q593.6 -25 596.6 -28.8Q599.6 -32.6 603 -34.8Q604.1 -35.5 605 -35.5Q607.1 -35.5 608.1 -33.4Q609.1 -31.2 609.1 -29.5Q609.1 -28.9 608.8 -27.7Q608.5 -26.4 608 -25.4Q607.4 -24.3 606.6 -24.3Q606 -24.3 605.8 -25.2Q605.6 -26.2 605.4 -27.5Q605.2 -28.7 604.7 -29.7Q604.2 -30.6 603.1 -30.6Q601.5 -30.6 599.5 -28.7Q597.5 -26.7 595.4 -23.7Q593.3 -20.7 591.3 -17.4Q589.4 -14 588 -11.2Q586.5 -8.4 585.9 -6.9Q586 -6.6 586 -6Q586 -4.9 585.5 -3.5Q585.1 -2 584.6 -0.9Q584.6 -0.3 583.8 0.3Q582.9 0.9 581.8 1.4Q580.7 1.8 580.1 1.8ZM620.8 -39.6Q620.4 -39.6 620.1 -40.4Q619.7 -41.2 619.6 -42.2Q619.4 -43.1 619.4 -43.5Q619.4 -43.7 619.5 -44.1Q619.5 -44.4 619.8 -44.5Q621.5 -44.7 623.1 -45.1Q624.6 -45.5 626.2 -46Q626.4 -46.1 626.9 -46.1Q627.7 -46.1 627.7 -45.2Q627.7 -43.2 625.8 -41.9Q624.7 -41.2 623.5 -40.4Q622.2 -39.6 620.8 -39.6ZM611 0.7Q609.5 0.7 609.5 -0.9Q609.5 -2.6 610.1 -5.3Q610.7 -8.1 611.5 -10.9Q612.3 -13.7 612.7 -15.3Q612.8 -15.7 613.3 -17.5Q613.8 -19.2 614.4 -21.3Q615 -23.4 615.5 -25.1Q615.9 -26.7 615.9 -27Q615.9 -27.5 615.4 -27.9Q614.8 -28.3 614.8 -28.8Q614.8 -29.1 614.9 -29.4Q615 -29.7 615.1 -29.9Q615.4 -30.4 616.6 -31.2Q617.8 -32 619.2 -32.7Q620.5 -33.3 621 -33.3Q621.3 -33.3 621.4 -33.2Q621.5 -33 621.5 -32.5Q621.5 -31.6 621.1 -29.8Q620.6 -28 620 -25.9Q619.3 -23.7 618.7 -21.9Q618.1 -20.1 617.8 -19.2Q617.3 -17.7 616.4 -14.9Q615.5 -12.1 614.8 -9.3Q614.1 -6.5 614.1 -4.9Q614.1 -4.7 614.2 -4.1Q614.3 -3.4 614.7 -3.4Q615.2 -3.4 616.6 -4.2Q617.9 -5.1 619.4 -5.9Q620.9 -6.7 621.7 -6.7Q622.1 -6.7 622.2 -6.5Q622.2 -6.1 620.9 -5.2Q619.6 -4.2 618.2 -3.2Q616.7 -2.3 616.2 -1.8Q615.2 -0.9 613.8 -0.1Q612.4 0.7 611 0.7ZM649.8 -22.1Q649.3 -22.1 649.3 -22.6Q649.3 -22.9 649.4 -23.1Q650 -24.7 650.4 -26.2Q650.7 -27.6 650.7 -29.2Q650.7 -29.8 650.7 -30.9Q650.6 -31.9 650.2 -32.8Q649.9 -33.7 649 -33.7Q648.6 -33.7 648.3 -33.7Q648 -33.6 647.6 -33.6Q646.6 -33.6 646.6 -34.4Q646.6 -34.8 647.5 -35.1Q648.5 -35.4 649.6 -35.6Q650.7 -35.8 651.1 -35.8Q653.6 -35.8 654.2 -34Q654.9 -32.1 654.9 -30.1Q654.9 -28.2 654.2 -26.1Q653.6 -24 651.9 -22.9Q651.5 -22.6 650.9 -22.4Q650.3 -22.1 649.8 -22.1ZM634.9 0.7Q632 0.7 630.9 -0.7Q629.7 -2.1 629.7 -4.8Q629.7 -7.8 630.4 -10.8Q631.1 -13.8 632.1 -16.6L631.2 -16.3Q630.7 -16.6 630.7 -17.3Q630.7 -18.2 631.6 -19.1Q632.4 -19.9 633.3 -20Q633.9 -21.5 635 -23.9Q636.1 -26.3 637.5 -28.7Q639 -31.1 640.8 -32.7Q642.6 -34.3 644.7 -34.3Q645.6 -34.3 645.6 -33.5Q645.6 -33.2 645.2 -32.8Q644.8 -32.3 644.6 -32.1Q643.3 -30.9 642.1 -28.8Q640.9 -26.6 639.9 -24.4Q638.9 -22.1 638.2 -20.4Q641 -20.8 643.8 -21Q646.5 -21.2 649.3 -21.2Q649.6 -21.2 650.8 -21.2Q652 -21.1 653.5 -21Q655 -20.8 656 -20.5Q657.1 -20.2 657.1 -19.7Q657.1 -19.3 656.7 -19.2Q656.2 -19.1 656 -19.1Q654.7 -19.1 653.5 -19.3Q652.3 -19.5 651 -19.5Q647.6 -19.5 644.1 -19Q640.6 -18.5 637.2 -17.8Q636.2 -15.2 635.2 -11.9Q634.3 -8.6 634.3 -5.7Q634.3 -4.1 634.9 -2.7Q635.5 -1.2 637.4 -1.2Q640.1 -1.2 642.5 -3.4Q645 -5.5 647.1 -8.2Q649.2 -11 650.6 -12.8H650.7Q651.1 -12.8 651.2 -12.4Q651.2 -12 651.2 -11.8Q651.2 -10.1 650.4 -8.7Q649.6 -7.2 648.4 -6Q645.7 -3.5 642.2 -1.4Q638.8 0.7 634.9 0.7ZM660.9 0.5Q659 0.5 658.5 -1.2Q658 -3 658 -4.5Q658 -8.9 659.7 -13.4Q661.3 -18 663.2 -21.8Q664.1 -23.6 665.5 -26.1Q667 -28.5 668.9 -30.6Q670.7 -32.7 672.7 -33.2Q674.7 -33.7 675.5 -34.5Q676.3 -35.3 678.1 -35.3Q679.6 -35.3 681 -35Q682.5 -34.6 683.9 -34.2Q685.2 -38.5 687 -42.7Q688.7 -46.9 689.1 -51.3Q688.7 -51.6 688.4 -52Q688.1 -52.3 687.8 -52.7Q688.6 -54.6 689.2 -56.5Q689.7 -58.3 690.3 -60.2Q690.6 -61 691.9 -61.7Q693.1 -62.4 693.9 -62.4Q695.3 -62.4 695.3 -60.6Q695.3 -59.3 694.7 -57Q694.1 -54.7 693.4 -52.5Q692.6 -50.2 692.1 -48.9Q690.7 -44.9 689.3 -40.9Q687.9 -36.9 686.8 -32.8Q687.3 -32.7 688 -32.2Q688.6 -31.8 688.6 -31.2Q688.6 -30.8 688.1 -30.8Q687.6 -30.7 687.4 -30.7Q687 -30.7 686.7 -30.8Q686.4 -30.8 686.1 -30.8Q685.5 -29.1 684.6 -25.7Q683.7 -22.3 682.9 -18.4Q682 -14.5 681.5 -11.1Q680.9 -7.7 680.9 -5.9Q680.9 -5.1 681.2 -4.1Q681.5 -3.1 682.5 -3.1Q683.6 -3.1 685 -4.2Q686.4 -5.3 687.8 -6.7Q689.2 -8.1 690.3 -9.2Q691.4 -10.3 691.8 -10.3Q692 -10.3 692 -10.1Q692 -9.4 691.6 -8.7Q691.2 -8 690.7 -7.5Q689.4 -6.2 687.4 -4.5Q685.3 -2.7 683.1 -1.4Q680.8 0 678.8 0Q677.3 0 677 -1.2Q676.6 -2.4 676.6 -3.6Q676.6 -5.7 677 -8.4Q677.3 -11.1 677.9 -13.8Q678.5 -16.5 679 -18.5Q678.3 -17.1 676.7 -14.8Q675.1 -12.5 673 -9.8Q670.9 -7.2 668.7 -4.8Q666.5 -2.5 664.5 -1Q662.4 0.5 660.9 0.5ZM663 -3.5Q663.6 -3.5 664.3 -4Q665 -4.5 665.4 -4.9Q670.1 -9 673.8 -14.1Q677.4 -19.2 680.1 -24.7Q680.6 -25.7 681.2 -27.3Q681.9 -28.9 681.9 -30Q681.9 -30.8 681.4 -31Q680.5 -31.5 679.2 -31.9Q678 -32.3 676.9 -32.3Q675 -32.3 673.5 -30.8Q672.1 -29.2 671.1 -27.8Q669.9 -26 668.4 -23.1Q666.8 -20.2 665.4 -17Q663.9 -13.7 663 -10.7Q662 -7.7 662 -5.6Q662 -5.1 662.2 -4.3Q662.3 -3.5 663 -3.5ZM701.2 -15.3Q700.6 -15.3 700.6 -16.1Q700.6 -17.8 701.7 -21.4Q702.8 -25 704.7 -29.8Q706.6 -34.5 708.8 -39.5Q711 -44.6 713.2 -49.2Q715.5 -53.9 717.4 -57.3Q719.3 -60.7 720.5 -62Q721.3 -62.8 722.1 -63.4Q722.9 -63.9 724 -63.9Q725.7 -63.9 725.7 -62.4Q725.7 -62 725.5 -61.5Q725.2 -61.1 725 -60.8Q721.7 -55.8 718.6 -50.7Q715.5 -45.6 712.6 -40.3Q711.1 -37.4 709.1 -33.6Q707.1 -29.9 705.4 -26.1Q703.7 -22.2 702.8 -19Q702.7 -18.3 702.4 -16.8Q702 -15.3 701.2 -15.3ZM694.9 1.5Q694 1.5 693.5 0.2Q693 -1 693 -1.7Q693 -2.9 694.5 -4.2Q696.1 -5.4 698 -6.3Q700 -7.2 701.1 -7.2Q701.3 -7.2 701.4 -7.1L701.5 -6.9Q700.9 -5.8 699.9 -3.8Q698.9 -1.8 697.7 -0.2Q696.4 1.5 694.9 1.5Z" fill="currentColor" stroke="currentColor" stroke-linejoin="round" stroke-width="0.8"/></svg></p>
+<noscript><style>.cover-frame.waiting .cover-image{opacity:1}</style></noscript>
+<figure class="cover-frame waiting"><div aria-hidden="true" class="cover-slot"></div><div class="cover-window"><img alt="계단에서 손을 잡고 서로 바라보는 두 사람" class="cover-image" decoding="sync" draggable="false" src="photos/cover.webp"/><img alt="흰 부케를 들고 나란히 선 두 사람" class="cover-image" decoding="async" draggable="false" loading="lazy" src="photos/studio/04.webp"/><img alt="면사포를 쓰고 부케를 든 신부와 곁에 선 신랑" class="cover-image" decoding="async" draggable="false" loading="lazy" src="photos/studio/20.webp"/><img alt="바다를 배경으로 난간에 기대 마주 보는 두 사람" class="cover-image" decoding="async" draggable="false" loading="lazy" src="photos/snap/02.webp"/><img alt="돌담 앞에서 꽃다발을 들고 웃는 두 사람" class="cover-image" decoding="async" draggable="false" loading="lazy" src="photos/snap/21.webp"/></div><span aria-hidden="true" class="cover-wing top"></span><span aria-hidden="true" class="cover-wing bottom"></span><div aria-label="표지 사진: 옆으로 넘겨 보기" class="cover-track" tabindex="0"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></figure>
+<div aria-hidden="true" class="cover-dots"></div>
+<h1 class="cover-names"><span>진호</span><span aria-hidden="true" class="cover-amp">·</span><span>세연</span></h1>
+<p class="cover-date">2027. 02. 28</p>
+<div class="scene-links"><span></span><span class="sequence">01 / 09</span><a href="#invite">초대의 글 ↓</a></div>
+</div></section>
+
+<section aria-label="초대의 글" class="scene invitation" id="invite"><div class="scene-inner">
+<h2 class="section-title">초대합니다</h2>
+<p class="invitation-lead">서로의 하루가 되어<br/>함께 걸어가려 합니다.</p>
+<p class="copy">소중한 분들을 모시고<br/>저희의 새로운 시작을 나누고자 합니다.<br/>따뜻한 마음으로 축복해 주시면<br/>감사하겠습니다.</p>
+<div class="parents">
+<p><span class="parents-of">김재순 · 이혜경의 아들</span><span class="child">진호</span></p>
+<p><span class="parents-of">정성근 · 이인선의 딸</span><span class="child">세연</span></p>
+</div>
+<div class="scene-links"><a href="#cover">↑ 표지</a><span class="sequence">02 / 09</span><a href="#studio-stop">갤러리 ↓</a></div>
+</div></section>
+
+<section aria-label="갤러리" class="gallery-run">
+<span aria-hidden="true" class="gallery-stop" id="studio-stop"></span><span aria-hidden="true" class="gallery-stop second" id="snap-stop"></span>
+<div class="gallery-fixed">
+<header class="gallery-header"><h2 class="section-title">갤러리</h2>
+<nav aria-label="갤러리 선택" class="gallery-tabs"><a class="studio-tab" href="#studio-stop">스튜디오</a><a class="snap-tab" href="#snap-stop">스냅</a><span aria-hidden="true" class="tab-underline"></span></nav></header>
+<div class="gallery-photos">
+<div aria-label="스튜디오 사진" class="photo-set studio"><div class="fallback-title"><strong>스튜디오</strong><a href="#snap-stop">스냅</a></div>
+<div class="carousel-wrap"><div aria-label="스튜디오 사진: 옆으로 넘겨 보기" class="photo-carousel" tabindex="0">
+<figure aria-label="스튜디오 1 / 26" class="photo-card"><img alt="흰 부케를 들고 나란히 선 두 사람" decoding="async" draggable="false" loading="lazy" src="photos/studio/04.webp"/><figcaption>01 / 26</figcaption></figure>
+<figure aria-label="스튜디오 2 / 26" class="photo-card"><img alt="창가 소파에 나란히 앉은 두 사람" decoding="async" draggable="false" loading="lazy" src="photos/studio/01.webp"/><figcaption>02 / 26</figcaption></figure>
+<figure aria-label="스튜디오 3 / 26" class="photo-card"><img alt="흰 드레스 자락 위에 엎드려 부케를 든 신부" decoding="async" draggable="false" loading="lazy" src="photos/studio/02.webp"/><figcaption>03 / 26</figcaption></figure>
+<figure aria-label="스튜디오 4 / 26" class="photo-card"><img alt="창가에 앉아 턱을 괸 신부" decoding="async" draggable="false" loading="lazy" src="photos/studio/03.webp"/><figcaption>04 / 26</figcaption></figure>
+<figure aria-label="스튜디오 5 / 26" class="photo-card"><img alt="칼라 부케를 안고 미소 짓는 신부의 흑백 사진" decoding="async" draggable="false" loading="lazy" src="photos/studio/05.webp"/><figcaption>05 / 26</figcaption></figure>
+<figure aria-label="스튜디오 6 / 26" class="photo-card"><img alt="부케를 들고 먼 곳을 바라보는 신랑의 흑백 사진" decoding="async" draggable="false" loading="lazy" src="photos/studio/06.webp"/><figcaption>06 / 26</figcaption></figure>
+<figure aria-label="스튜디오 7 / 26" class="photo-card"><img alt="하늘을 배경으로 마주 안은 두 사람" decoding="async" draggable="false" loading="lazy" src="photos/studio/07.webp"/><figcaption>07 / 26</figcaption></figure>
+<figure aria-label="스튜디오 8 / 26" class="photo-card"><img alt="소파에 앉아 카메라를 함께 들여다보는 두 사람" decoding="async" draggable="false" loading="lazy" src="photos/studio/08.webp"/><figcaption>08 / 26</figcaption></figure>
+<figure aria-label="스튜디오 9 / 26" class="photo-card"><img alt="카메라를 든 신랑의 어깨에 기댄 신부" decoding="async" draggable="false" loading="lazy" src="photos/studio/09.webp"/><figcaption>09 / 26</figcaption></figure>
+<figure aria-label="스튜디오 10 / 26" class="photo-card"><img alt="노란 드레스의 신부와 의자에 앉은 신랑" decoding="async" draggable="false" loading="lazy" src="photos/studio/10.webp"/><figcaption>10 / 26</figcaption></figure>
+<figure aria-label="스튜디오 11 / 26" class="photo-card"><img alt="창가에서 서로 바라보는 두 사람의 흑백 사진" decoding="async" draggable="false" loading="lazy" src="photos/studio/11.webp"/><figcaption>11 / 26</figcaption></figure>
+<figure aria-label="스튜디오 12 / 26" class="photo-card"><img alt="창가에 선 노란 드레스의 신부" decoding="async" draggable="false" loading="lazy" src="photos/studio/12.webp"/><figcaption>12 / 26</figcaption></figure>
+<figure aria-label="스튜디오 13 / 26" class="photo-card"><img alt="한복을 입고 서로 바라보는 두 사람" decoding="async" draggable="false" loading="lazy" src="photos/studio/13.webp"/><figcaption>13 / 26</figcaption></figure>
+<figure aria-label="스튜디오 14 / 26" class="photo-card"><img alt="한복을 입고 바닥에 앉아 기댄 두 사람" decoding="async" draggable="false" loading="lazy" src="photos/studio/14.webp"/><figcaption>14 / 26</figcaption></figure>
+<figure aria-label="스튜디오 15 / 26" class="photo-card"><img alt="계단에 나란히 앉은 두 사람" decoding="async" draggable="false" loading="lazy" src="photos/studio/15.webp"/><figcaption>15 / 26</figcaption></figure>
+<figure aria-label="스튜디오 16 / 26" class="photo-card"><img alt="계단 벽에 기대어 꽃을 든 신부" decoding="async" draggable="false" loading="lazy" src="photos/studio/16.webp"/><figcaption>16 / 26</figcaption></figure>
+<figure aria-label="스튜디오 17 / 26" class="photo-card"><img alt="정원 자갈길에 앉은 두 사람을 위에서 본 모습" decoding="async" draggable="false" loading="lazy" src="photos/studio/17.webp"/><figcaption>17 / 26</figcaption></figure>
+<figure aria-label="스튜디오 18 / 26" class="photo-card"><img alt="정원에 나란히 앉은 두 사람의 흑백 사진" decoding="async" draggable="false" loading="lazy" src="photos/studio/18.webp"/><figcaption>18 / 26</figcaption></figure>
+<figure aria-label="스튜디오 19 / 26" class="photo-card"><img alt="정원 의자에 앉은 신랑" decoding="async" draggable="false" loading="lazy" src="photos/studio/19.webp"/><figcaption>19 / 26</figcaption></figure>
+<figure aria-label="스튜디오 20 / 26" class="photo-card"><img alt="면사포를 쓰고 부케를 든 신부와 곁에 선 신랑" decoding="async" draggable="false" loading="lazy" src="photos/studio/20.webp"/><figcaption>20 / 26</figcaption></figure>
+<figure aria-label="스튜디오 21 / 26" class="photo-card"><img alt="문 너머 불빛 아래 손을 맞대고 춤추는 두 사람" decoding="async" draggable="false" loading="lazy" src="photos/studio/21.webp"/><figcaption>21 / 26</figcaption></figure>
+<figure aria-label="스튜디오 22 / 26" class="photo-card"><img alt="창가에서 손을 잡고 마주 선 두 사람의 흑백 사진" decoding="async" draggable="false" loading="lazy" src="photos/studio/22.webp"/><figcaption>22 / 26</figcaption></figure>
+<figure aria-label="스튜디오 23 / 26" class="photo-card"><img alt="실내 계단에서 손을 잡고 서로 바라보는 두 사람" decoding="async" draggable="false" loading="lazy" src="photos/studio/23.webp"/><figcaption>23 / 26</figcaption></figure>
+<figure aria-label="스튜디오 24 / 26" class="photo-card"><img alt="계단에서 손을 잡고 서로 바라보는 두 사람의 흑백 사진" decoding="async" draggable="false" loading="lazy" src="photos/studio/24.webp"/><figcaption>24 / 26</figcaption></figure>
+<figure aria-label="스튜디오 25 / 26" class="photo-card"><img alt="촛불 켠 케이크 앞에서 미소 짓는 두 사람" decoding="async" draggable="false" loading="lazy" src="photos/studio/25.webp"/><figcaption>25 / 26</figcaption></figure>
+<figure aria-label="스튜디오 26 / 26" class="photo-card"><img alt="케이크를 들고 마주 웃는 두 사람의 흑백 사진" decoding="async" draggable="false" loading="lazy" src="photos/studio/26.webp"/><figcaption>26 / 26</figcaption></figure>
+</div><button aria-label="이전 사진" class="carousel-step prev" type="button">‹</button><button aria-label="다음 사진" class="carousel-step next" type="button">›</button></div>
+<p aria-hidden="true" class="photo-hint">‹  옆으로 넘겨 보세요  ›</p></div>
+<div aria-label="스냅 사진" class="photo-set snap"><div class="fallback-title"><a href="#studio-stop">스튜디오</a><strong>스냅</strong></div>
+<div class="carousel-wrap"><div aria-label="스냅 사진: 옆으로 넘겨 보기" class="photo-carousel" tabindex="0">
+<figure aria-label="스냅 1 / 52" class="photo-card"><img alt="바다를 배경으로 난간에 기대 마주 보는 두 사람" decoding="async" draggable="false" loading="lazy" src="photos/snap/02.webp"/><figcaption>01 / 52</figcaption></figure>
+<figure aria-label="스냅 2 / 52" class="photo-card"><img alt="바다가 보이는 전망대 난간 앞에 선 두 사람" decoding="async" draggable="false" loading="lazy" src="photos/snap/01.webp"/><figcaption>02 / 52</figcaption></figure>
+<figure aria-label="스냅 3 / 52" class="photo-card"><img alt="붉은 지붕 마을이 내려다보이는 전망대에 선 두 사람" decoding="async" draggable="false" loading="lazy" src="photos/snap/03.webp"/><figcaption>03 / 52</figcaption></figure>
+<figure aria-label="스냅 4 / 52" class="photo-card"><img alt="전망대에서 꼭 안은 두 사람" decoding="async" draggable="false" loading="lazy" src="photos/snap/04.webp"/><figcaption>04 / 52</figcaption></figure>
+<figure aria-label="스냅 5 / 52" class="photo-card"><img alt="붉은 지붕 마을을 배경으로 손을 잡은 두 사람" decoding="async" draggable="false" loading="lazy" src="photos/snap/05.webp"/><figcaption>05 / 52</figcaption></figure>
+<figure aria-label="스냅 6 / 52" class="photo-card"><img alt="벽화가 있는 언덕길을 걷는 두 사람" decoding="async" draggable="false" loading="lazy" src="photos/snap/06.webp"/><figcaption>06 / 52</figcaption></figure>
+<figure aria-label="스냅 7 / 52" class="photo-card"><img alt="난간에 기대어 웃는 신부" decoding="async" draggable="false" loading="lazy" src="photos/snap/07.webp"/><figcaption>07 / 52</figcaption></figure>
+<figure aria-label="스냅 8 / 52" class="photo-card"><img alt="먼 풍경을 바라보는 신랑의 뒷모습" decoding="async" draggable="false" loading="lazy" src="photos/snap/08.webp"/><figcaption>08 / 52</figcaption></figure>
+<figure aria-label="스냅 9 / 52" class="photo-card"><img alt="전망대 난간에 기대어 선 신랑" decoding="async" draggable="false" loading="lazy" src="photos/snap/09.webp"/><figcaption>09 / 52</figcaption></figure>
+<figure aria-label="스냅 10 / 52" class="photo-card"><img alt="햇빛을 가리며 언덕길을 걷는 두 사람" decoding="async" draggable="false" loading="lazy" src="photos/snap/10.webp"/><figcaption>10 / 52</figcaption></figure>
+<figure aria-label="스냅 11 / 52" class="photo-card"><img alt="면사포를 쓴 신부와 마주 선 신랑" decoding="async" draggable="false" loading="lazy" src="photos/snap/11.webp"/><figcaption>11 / 52</figcaption></figure>
+<figure aria-label="스냅 12 / 52" class="photo-card"><img alt="선글라스를 쓰고 손을 잡고 걷는 두 사람" decoding="async" draggable="false" loading="lazy" src="photos/snap/12.webp"/><figcaption>12 / 52</figcaption></figure>
+<figure aria-label="스냅 13 / 52" class="photo-card"><img alt="벽화 앞에서 드레스 자락을 날리는 신부와 신랑" decoding="async" draggable="false" loading="lazy" src="photos/snap/13.webp"/><figcaption>13 / 52</figcaption></figure>
+<figure aria-label="스냅 14 / 52" class="photo-card"><img alt="벽화 앞에서 마주 안은 두 사람" decoding="async" draggable="false" loading="lazy" src="photos/snap/14.webp"/><figcaption>14 / 52</figcaption></figure>
+<figure aria-label="스냅 15 / 52" class="photo-card"><img alt="벽화 앞에 앉은 면사포를 쓴 신부" decoding="async" draggable="false" loading="lazy" src="photos/snap/15.webp"/><figcaption>15 / 52</figcaption></figure>
+<figure aria-label="스냅 16 / 52" class="photo-card"><img alt="부케를 번쩍 든 신부와 선글라스를 쓴 신랑" decoding="async" draggable="false" loading="lazy" src="photos/snap/16.webp"/><figcaption>16 / 52</figcaption></figure>
+<figure aria-label="스냅 17 / 52" class="photo-card"><img alt="선글라스를 쓰고 언덕길을 내려오는 두 사람" decoding="async" draggable="false" loading="lazy" src="photos/snap/17.webp"/><figcaption>17 / 52</figcaption></figure>
+<figure aria-label="스냅 18 / 52" class="photo-card"><img alt="길 위에서 장난스럽게 안긴 두 사람" decoding="async" draggable="false" loading="lazy" src="photos/snap/18.webp"/><figcaption>18 / 52</figcaption></figure>
+<figure aria-label="스냅 19 / 52" class="photo-card"><img alt="석조 건물 앞을 걷는 흰 옷차림의 두 사람" decoding="async" draggable="false" loading="lazy" src="photos/snap/19.webp"/><figcaption>19 / 52</figcaption></figure>
+<figure aria-label="스냅 20 / 52" class="photo-card"><img alt="석조 건물 담장 앞에서 이마를 맞댄 두 사람" decoding="async" draggable="false" loading="lazy" src="photos/snap/20.webp"/><figcaption>20 / 52</figcaption></figure>
+<figure aria-label="스냅 21 / 52" class="photo-card"><img alt="돌담 앞에서 꽃다발을 들고 웃는 두 사람" decoding="async" draggable="false" loading="lazy" src="photos/snap/21.webp"/><figcaption>21 / 52</figcaption></figure>
+<figure aria-label="스냅 22 / 52" class="photo-card"><img alt="꽃다발을 들고 웃으며 걷는 두 사람" decoding="async" draggable="false" loading="lazy" src="photos/snap/22.webp"/><figcaption>22 / 52</figcaption></figure>
+<figure aria-label="스냅 23 / 52" class="photo-card"><img alt="담장 앞에서 꽃다발을 들고 마주 보는 두 사람" decoding="async" draggable="false" loading="lazy" src="photos/snap/23.webp"/><figcaption>23 / 52</figcaption></figure>
+<figure aria-label="스냅 24 / 52" class="photo-card"><img alt="꽃다발을 든 신부와 뒤에 기대어 선 신랑" decoding="async" draggable="false" loading="lazy" src="photos/snap/24.webp"/><figcaption>24 / 52</figcaption></figure>
+<figure aria-label="스냅 25 / 52" class="photo-card"><img alt="오래된 건물 앞 길을 건너는 두 사람" decoding="async" draggable="false" loading="lazy" src="photos/snap/25.webp"/><figcaption>25 / 52</figcaption></figure>
+<figure aria-label="스냅 26 / 52" class="photo-card"><img alt="면사포 속에서 안은 두 사람" decoding="async" draggable="false" loading="lazy" src="photos/snap/26.webp"/><figcaption>26 / 52</figcaption></figure>
+<figure aria-label="스냅 27 / 52" class="photo-card"><img alt="면사포를 길게 드리운 신부" decoding="async" draggable="false" loading="lazy" src="photos/snap/27.webp"/><figcaption>27 / 52</figcaption></figure>
+<figure aria-label="스냅 28 / 52" class="photo-card"><img alt="석조 건물 아치문 앞에 선 두 사람" decoding="async" draggable="false" loading="lazy" src="photos/snap/28.webp"/><figcaption>28 / 52</figcaption></figure>
+<figure aria-label="스냅 29 / 52" class="photo-card"><img alt="석조 건물 옆 길을 걷는 두 사람" decoding="async" draggable="false" loading="lazy" src="photos/snap/29.webp"/><figcaption>29 / 52</figcaption></figure>
+<figure aria-label="스냅 30 / 52" class="photo-card"><img alt="오래된 건물 앞 횡단보도를 건너는 두 사람" decoding="async" draggable="false" loading="lazy" src="photos/snap/30.webp"/><figcaption>30 / 52</figcaption></figure>
+<figure aria-label="스냅 31 / 52" class="photo-card"><img alt="빨간 버스 앞에 선 두 사람" decoding="async" draggable="false" loading="lazy" src="photos/snap/31.webp"/><figcaption>31 / 52</figcaption></figure>
+<figure aria-label="스냅 32 / 52" class="photo-card"><img alt="석조 건물 앞을 걸어가는 두 사람의 뒷모습" decoding="async" draggable="false" loading="lazy" src="photos/snap/32.webp"/><figcaption>32 / 52</figcaption></figure>
+<figure aria-label="스냅 33 / 52" class="photo-card"><img alt="석조 건물 모퉁이에 선 두 사람" decoding="async" draggable="false" loading="lazy" src="photos/snap/33.webp"/><figcaption>33 / 52</figcaption></figure>
+<figure aria-label="스냅 34 / 52" class="photo-card"><img alt="버스가 지나는 거리에서 꽃다발을 든 두 사람" decoding="async" draggable="false" loading="lazy" src="photos/snap/34.webp"/><figcaption>34 / 52</figcaption></figure>
+<figure aria-label="스냅 35 / 52" class="photo-card"><img alt="검은 모래 해변에서 흰 꽃 사이에 안고 선 두 사람" decoding="async" draggable="false" loading="lazy" src="photos/snap/35.webp"/><figcaption>35 / 52</figcaption></figure>
+<figure aria-label="스냅 36 / 52" class="photo-card"><img alt="파도가 밀려오는 검은 해변의 두 사람" decoding="async" draggable="false" loading="lazy" src="photos/snap/36.webp"/><figcaption>36 / 52</figcaption></figure>
+<figure aria-label="스냅 37 / 52" class="photo-card"><img alt="해변에서 흰 꽃을 앞에 두고 마주 선 두 사람" decoding="async" draggable="false" loading="lazy" src="photos/snap/37.webp"/><figcaption>37 / 52</figcaption></figure>
+<figure aria-label="스냅 38 / 52" class="photo-card"><img alt="바위섬이 보이는 해변에서 안고 선 두 사람" decoding="async" draggable="false" loading="lazy" src="photos/snap/38.webp"/><figcaption>38 / 52</figcaption></figure>
+<figure aria-label="스냅 39 / 52" class="photo-card"><img alt="해변에서 두 팔을 벌린 신부와 신랑" decoding="async" draggable="false" loading="lazy" src="photos/snap/39.webp"/><figcaption>39 / 52</figcaption></figure>
+<figure aria-label="스냅 40 / 52" class="photo-card"><img alt="면사포 속에서 얼굴을 맞댄 두 사람" decoding="async" draggable="false" loading="lazy" src="photos/snap/40.webp"/><figcaption>40 / 52</figcaption></figure>
+<figure aria-label="스냅 41 / 52" class="photo-card"><img alt="해변에서 꼭 안은 두 사람" decoding="async" draggable="false" loading="lazy" src="photos/snap/41.webp"/><figcaption>41 / 52</figcaption></figure>
+<figure aria-label="스냅 42 / 52" class="photo-card"><img alt="바닷바람에 날리는 면사포를 든 두 사람" decoding="async" draggable="false" loading="lazy" src="photos/snap/42.webp"/><figcaption>42 / 52</figcaption></figure>
+<figure aria-label="스냅 43 / 52" class="photo-card"><img alt="면사포가 날리는 해변에서 안은 두 사람" decoding="async" draggable="false" loading="lazy" src="photos/snap/43.webp"/><figcaption>43 / 52</figcaption></figure>
+<figure aria-label="스냅 44 / 52" class="photo-card"><img alt="바다를 배경으로 마주 안고 웃는 두 사람" decoding="async" draggable="false" loading="lazy" src="photos/snap/44.webp"/><figcaption>44 / 52</figcaption></figure>
+<figure aria-label="스냅 45 / 52" class="photo-card"><img alt="면사포 속에서 이마를 맞댄 두 사람" decoding="async" draggable="false" loading="lazy" src="photos/snap/45.webp"/><figcaption>45 / 52</figcaption></figure>
+<figure aria-label="스냅 46 / 52" class="photo-card"><img alt="해변을 걷는 두 사람" decoding="async" draggable="false" loading="lazy" src="photos/snap/46.webp"/><figcaption>46 / 52</figcaption></figure>
+<figure aria-label="스냅 47 / 52" class="photo-card"><img alt="바다를 배경으로 가까이 선 두 사람" decoding="async" draggable="false" loading="lazy" src="photos/snap/47.webp"/><figcaption>47 / 52</figcaption></figure>
+<figure aria-label="스냅 48 / 52" class="photo-card"><img alt="흰 꽃이 놓인 해변에 선 두 사람" decoding="async" draggable="false" loading="lazy" src="photos/snap/48.webp"/><figcaption>48 / 52</figcaption></figure>
+<figure aria-label="스냅 49 / 52" class="photo-card"><img alt="면사포 속에서 흰 꽃 사이에 앉은 두 사람" decoding="async" draggable="false" loading="lazy" src="photos/snap/49.webp"/><figcaption>49 / 52</figcaption></figure>
+<figure aria-label="스냅 50 / 52" class="photo-card"><img alt="바다 앞에서 마주 선 신랑과 면사포를 쓴 신부" decoding="async" draggable="false" loading="lazy" src="photos/snap/50.webp"/><figcaption>50 / 52</figcaption></figure>
+<figure aria-label="스냅 51 / 52" class="photo-card"><img alt="흰 꽃 사이에 앉은 면사포를 쓴 신부" decoding="async" draggable="false" loading="lazy" src="photos/snap/51.webp"/><figcaption>51 / 52</figcaption></figure>
+<figure aria-label="스냅 52 / 52" class="photo-card"><img alt="해변에서 조금 떨어져 마주 선 두 사람" decoding="async" draggable="false" loading="lazy" src="photos/snap/52.webp"/><figcaption>52 / 52</figcaption></figure>
+</div><button aria-label="이전 사진" class="carousel-step prev" type="button">‹</button><button aria-label="다음 사진" class="carousel-step next" type="button">›</button></div>
+<p aria-hidden="true" class="photo-hint">‹  옆으로 넘겨 보세요  ›</p></div>
+</div>
+<footer class="gallery-footer">
+<div class="gallery-state studio-state"><a href="#invite">↑ 초대의 글</a><span class="count">03 / 09</span><a href="#snap-stop">스냅 ↓</a></div>
+<div class="gallery-state snap-state"><a href="#studio-stop">↑ 스튜디오</a><span class="count">04 / 09</span><a href="#date">예식 일시 ↓</a></div>
+</footer>
+</div>
+</section>
+
+<section aria-label="예식 일시" class="scene wedding-day" id="date"><div class="scene-inner">
+<h2 class="section-title">예식 일시</h2>
+<p class="day">2027. 02. 28</p><p class="time">일요일 · 오후 1시</p>
+<div class="rule"></div>
+<h3 class="venue">더채플앳논현</h3><p class="venue-sub">6층 라포레홀</p>
+<div class="scene-links"><a href="#snap-stop">↑ 스냅</a><span class="sequence">05 / 09</span><a href="#location">예식 장소 ↓</a></div>
+</div></section>
+
+<section aria-label="예식 장소 안내" class="scene location" id="location"><div class="scene-inner">
+<h2 class="section-title">예식 장소 안내</h2>
+<p class="place">더채플앳논현 6층 라포레홀</p>
+<p class="place-note">(신부대기실 7층)</p>
+<p class="address"><span id="address-text">서울 강남구 논현로 549</span><button aria-label="주소 복사" class="copy-btn" id="copy-address" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 20 20"><rect height="11" rx="2" width="9" x="7.5" y="6"/><path d="M5 14.5h-.5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v.5"/></svg></button><span aria-live="polite" class="copy-status" id="copy-status" role="status"></span></p>
+<div class="map"><svg aria-label="약도. 논현로를 따라 9호선 언주역 7번 출구에서 역삼역 방향으로 150미터, 2호선 역삼역 6번 출구에서 언주역 방향으로 450미터 지점의 같은 쪽 길가에 더채플앳논현이 있습니다." preserveAspectRatio="xMidYMid meet" role="img" viewBox="0 0 340 226" xmlns="http://www.w3.org/2000/svg">
+<rect class="road" height="14" width="1340" x="-500" y="31"/><rect class="road" height="16" width="1340" x="-500" y="181"/>
+<text class="road-name" text-anchor="end" x="330" y="26">봉은사로</text><text class="road-name" text-anchor="end" x="330" y="212">테헤란로</text>
+<g transform="translate(-26 0)">
+<rect class="road" height="1026" width="18" x="207" y="-400"/>
+<text class="road-name" text-anchor="middle" transform="translate(212.5 134) rotate(90)">논현로</text>
+<circle class="station" cx="216" cy="38" r="6.5"/><text class="station-name" x="234" y="42">언주역</text><text x="276" y="42">9호선</text>
+<circle class="station" cx="216" cy="189" r="6.5"/><text class="station-name" x="234" y="193">역삼역</text><text x="276" y="193">2호선</text>
+<text x="234" y="66">강남차병원</text><text x="234" y="170">GS타워</text>
+<path class="walk" d="M200 60V84"/><path class="walk" d="M200 166V98"/>
+<rect class="exit-mark" height="7" width="7" x="196.5" y="51.5"/><rect class="exit-mark" height="7" width="7" x="196.5" y="167.5"/>
+<text text-anchor="end" x="189" y="58.5">7번 출구</text><text text-anchor="end" x="189" y="174.5">6번 출구</text>
+<text text-anchor="end" x="189" y="75">150m</text><text text-anchor="end" x="189" y="138">450m</text>
+<circle class="venue-ring" cx="200" cy="91" r="9"/><circle class="venue-dot" cx="200" cy="91" r="4.5"/>
+<text class="venue-name" text-anchor="end" x="184" y="95.5">더채플앳논현</text><text text-anchor="end" x="184" y="110">6층 라포레홀</text>
+</g>
+</svg></div>
+<nav aria-label="지도 앱에서 보기" class="map-apps"><a href="https://map.naver.com/p/search/%EB%8D%94%EC%B1%84%ED%94%8C%EC%95%B3%EB%85%BC%ED%98%84" rel="noopener noreferrer" target="_blank">네이버지도</a><a href="https://map.kakao.com/link/search/%EB%8D%94%EC%B1%84%ED%94%8C%EC%95%B3%EB%85%BC%ED%98%84" rel="noopener noreferrer" target="_blank">카카오맵</a></nav>
+<div class="scene-links"><a href="#date">↑ 예식 일시</a><span class="sequence">06 / 09</span><a href="#notice">안내사항 ↓</a></div>
+</div></section>
+
+<section aria-label="안내사항" class="scene notice" id="notice"><div class="scene-inner">
+<h2 class="section-title">안내사항</h2>
+<div class="notice-list">
+<div class="notice-item"><h3>식사 안내</h3><p>오후 12시 30분부터 2시 30분까지<br/>3층 연회장에서 식사가 준비되어 있습니다.</p></div>
+<div class="notice-item"><h3>주차 안내</h3><p>발렛 주차로 운영되며 150분 무료입니다.<br/>주차권은 출차 때까지 꼭 보관해 주세요.</p></div>
+<div class="notice-item"><h3>화환 안내</h3><p>공간이 협소하여 화환은 정중히 사양합니다.<br/>축하해 주시는 마음만 감사히 받겠습니다.</p></div>
+</div>
+<div class="scene-links"><a href="#location">↑ 예식 장소</a><span class="sequence">07 / 09</span><a href="#gift">마음 전하실 곳 ↓</a></div>
+</div></section>
+
+<section aria-label="마음 전하실 곳" class="scene gift" id="gift"><div class="scene-inner">
+<h2 class="section-title">마음 전하실 곳</h2>
+<p class="gift-lead">멀리서 마음으로 함께해 주시는 분들께<br/>감사의 마음을 전합니다.<br/>보내주신 축하는 오래도록 간직하겠습니다.</p>
+<div class="accounts">
+<details class="account-group"><summary>신랑측</summary>
+<div class="account"><p class="account-who"><span>신랑</span>김진호</p>
+<p class="account-row"><span class="account-number">하나은행 <span class="account-digits">575-910070-48907</span></span><button aria-label="신랑 김진호 계좌번호 복사" class="account-copy" data-copy="575-910070-48907" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 20 20"><rect height="11" rx="2" width="9" x="7.5" y="6"/><path d="M5 14.5h-.5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v.5"/></svg></button></p>
+<p class="account-who"><span>아버지</span>김재순</p>
+<p class="account-row"><span class="account-number">국민은행 <span class="account-digits">001-21-1131-274</span></span><button aria-label="아버지 김재순 계좌번호 복사" class="account-copy" data-copy="001-21-1131-274" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 20 20"><rect height="11" rx="2" width="9" x="7.5" y="6"/><path d="M5 14.5h-.5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v.5"/></svg></button></p>
+<p class="account-who"><span>어머니</span>이혜경</p>
+<p class="account-row"><span class="account-number">국민은행 <span class="account-digits">624802-01-369665</span></span><button aria-label="어머니 이혜경 계좌번호 복사" class="account-copy" data-copy="624802-01-369665" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 20 20"><rect height="11" rx="2" width="9" x="7.5" y="6"/><path d="M5 14.5h-.5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v.5"/></svg></button></p></div>
+</details>
+<details class="account-group"><summary>신부측</summary>
+<div class="account"><p class="account-who"><span>신부</span>정세연</p>
+<p class="account-row"><span class="account-number">하나은행 <span class="account-digits">183-910476-68007</span></span><button aria-label="신부 정세연 계좌번호 복사" class="account-copy" data-copy="183-910476-68007" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 20 20"><rect height="11" rx="2" width="9" x="7.5" y="6"/><path d="M5 14.5h-.5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v.5"/></svg></button></p>
+<p class="account-who"><span>아버지</span>정성근</p>
+<p class="account-row"><span class="account-number">씨티은행 <span class="account-digits">501-56917-261</span></span><button aria-label="아버지 정성근 계좌번호 복사" class="account-copy" data-copy="501-56917-261" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 20 20"><rect height="11" rx="2" width="9" x="7.5" y="6"/><path d="M5 14.5h-.5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v.5"/></svg></button></p>
+<p class="account-who"><span>어머니</span>이인선</p>
+<p class="account-row"><span class="account-number">신한은행 <span class="account-digits">110-515-640706</span></span><button aria-label="어머니 이인선 계좌번호 복사" class="account-copy" data-copy="110-515-640706" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 20 20"><rect height="11" rx="2" width="9" x="7.5" y="6"/><path d="M5 14.5h-.5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v.5"/></svg></button></p></div>
+</details>
+<span aria-live="polite" class="copy-status" id="gift-status" role="status"></span>
+</div>
+<div class="scene-links"><a href="#notice">↑ 안내사항</a><span class="sequence">08 / 09</span><a href="#thanks">감사 인사 ↓</a></div>
+</div></section>
+
+<section aria-label="감사 인사" class="scene thanks" id="thanks"><div class="scene-inner">
+<p class="thanks-lead">저희의 시작을 함께해 주셔서</p>
+<h2 class="thanks-title">감사합니다</h2>
+<div class="rule"></div>
+<p class="thanks-names">김진호 · 정세연</p>
+<div class="scene-links"><a href="#gift">↑ 마음 전하실 곳</a><span class="sequence">09 / 09</span><a href="#cover">처음으로 ↑</a></div>
+</div></section>
+
+</main>
+<nav aria-label="바로가기 메뉴" class="top-menu"><div class="top-menu-inner"><a href="#cover">표지</a><a href="#studio-stop">갤러리</a><a href="#date">일시</a><a href="#location">장소</a><a href="#notice">안내</a><span aria-hidden="true" class="top-menu-mark"></span></div></nav>
+
+<script>
+/* 스크립트가 맡는 일: 주소 · 계좌번호 복사, 갤러리의 옆 사진 미리 불러오기와 버튼 · 방향키 넘김, 사파리에서 사진 확대 막기. 스크립트가 꺼져 있어도 넘겨 보기는 그대로 됩니다. */
+(function(){
+  var root=document.documentElement;root.classList.add('js');
+
+  /* 복사: 주소와 계좌번호 */
+  function toast(el,text){if(!el)return;el.textContent=text;el.classList.add('is-on');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('is-on')},2400)}
+  function copyText(text,node,status,what){
+    function fallback(){var range=document.createRange();range.selectNodeContents(node);var sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+      if(ok){sel.removeAllRanges();toast(status,what+' 복사했습니다')}else{toast(status,what+' 선택했습니다. 길게 눌러 복사해 주세요')}}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){toast(status,what+' 복사했습니다')},fallback)}else{fallback()}
+  }
+  var copyBtn=document.getElementById('copy-address'),addr=document.getElementById('address-text');
+  if(copyBtn)copyBtn.addEventListener('click',function(){copyText(addr.textContent.trim(),addr,document.getElementById('copy-status'),'주소를')});
+  /* 계좌 복사: 은행 이름은 빼고 계좌번호만 복사합니다 (복사가 막힌 브라우저에서 대신 선택해 주는 범위도 번호만) */
+  Array.prototype.forEach.call(document.querySelectorAll('.account-copy'),function(btn){btn.addEventListener('click',function(){copyText(btn.getAttribute('data-copy'),btn.parentNode.querySelector('.account-digits'),document.getElementById('gift-status'),'계좌번호를')})});
+
+  /* 위쪽 메뉴: 지금 보는 화면에 해당하는 항목을 진하게 합니다 */
+  var menu=Array.prototype.slice.call(document.querySelectorAll('.top-menu a')),menuMark=document.querySelector('.top-menu-mark'),first=document.querySelector('.scene'),lit=-2,menuBusy=false;
+  var GROUP=[0,0,1,1,2,3,4,-1,-1];
+  var light=function(){var h=first?first.getBoundingClientRect().height:1,g=GROUP[Math.max(0,Math.min(GROUP.length-1,Math.round(window.pageYOffset/(h||1))))];if(g!==lit){lit=g;menu.forEach(function(a,i){if(i===g)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});if(menuMark){if(g>=0)menuMark.style.setProperty('--at',g);menuMark.style.opacity=g>=0?1:0}}};
+  window.addEventListener('scroll',function(){if(!menuBusy){menuBusy=true;requestAnimationFrame(function(){menuBusy=false;light()})}},{passive:true});light();
+  /* 계좌 묶음: 한 번에 한쪽만 펼치고, 펼치고 접을 때 높이가 부드럽게 이어지게 합니다. 스크립트가 없으면 브라우저 기본 동작(바로 펼침)입니다. */
+  var groups=Array.prototype.slice.call(document.querySelectorAll('.account-group')),calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fold=function(g,show){
+    var box=g.querySelector('.account');
+    if(g._anim){g._anim.onfinish=null;g._anim.cancel();g._anim=null;box.style.overflow=''}
+    g._closing=false;
+    if(calm||!box.animate){g.open=show;return}
+    if(show===g.open&&show)return;
+    if(!show&&!g.open)return;
+    if(show)g.open=true;else g._closing=true;
+    var h=box.offsetHeight,full={height:h+'px',opacity:1},none={height:'0px',opacity:0,paddingBottom:'0px'};
+    box.style.overflow='hidden';
+    g._anim=box.animate(show?[none,full]:[full,none],{duration:show?340:260,easing:'cubic-bezier(.45,0,.25,1)'});
+    g._anim.onfinish=function(){g._anim=null;box.style.overflow='';if(!show){g.open=false;g._closing=false}};
+  };
+  groups.forEach(function(g){g.querySelector('summary').addEventListener('click',function(e){e.preventDefault();var show=!g.open||!!g._closing;groups.forEach(function(o){if(o!==g&&o.open)fold(o,false)});fold(g,show)})});
+
+  /* 갤러리: 옆 사진을 미리 불러 두고, 방향키와 이전 · 다음 버튼으로도 넘깁니다 */
+  var carousels=Array.prototype.slice.call(document.querySelectorAll('.photo-carousel'));
+  function current(c){return Math.max(0,Math.min(c.children.length-1,Math.round(c.scrollLeft/(c.clientWidth||1))))}
+  function warm(c){var i=current(c);for(var k=i-1;k<=i+2;k++){var card=c.children[k],img=card&&card.querySelector('img');if(img&&img.getAttribute('loading')==='lazy'){img.setAttribute('loading','eager');if(img.decode)img.decode().catch(function(){})}}}
+  function step(c,dir){c.scrollBy({left:dir*c.clientWidth,behavior:'smooth'})}
+  carousels.forEach(function(c){
+    var ticking=false,wrap=c.parentNode,prev=wrap.querySelector('.carousel-step.prev'),next=wrap.querySelector('.carousel-step.next');
+    c.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(function(){ticking=false;warm(c)})}},{passive:true});
+    c.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();step(c,1)}else if(e.key==='ArrowLeft'){e.preventDefault();step(c,-1)}});
+    if(prev)prev.addEventListener('click',function(){step(c,-1)});
+    if(next)next.addEventListener('click',function(){step(c,1)});
+  });
+  /* 표지: 사진이 큰 원을 따라 돌아 들어옵니다. 보이지 않는 가로 스크롤 띠(.cover-track)가 손가락 움직임을 받고, 그 위치만큼 사진을 원의 중심 둘레로 돌립니다.
+     원의 중심은 사진 아랫변에서, 사진 아랫변~화면 바닥 거리의 3배만큼 아래입니다. */
+  var stage=document.querySelector('.cover-frame'),cover=document.querySelector('.cover-track'),coverDots=document.querySelector('.cover-dots'),coverScene=document.getElementById('cover');
+  var shots=stage?Array.prototype.slice.call(stage.querySelectorAll('.cover-image')):[];
+  if(cover&&shots.length>1){
+    /* 끝이 없는 순환: 스크롤 띠에는 사진 수의 5배만큼 칸이 있고 가운데 묶음에서 시작합니다. 멈출 때마다 같은 사진의 가운데 묶음 칸으로 소리 없이 되돌려 놓아서 어느 쪽으로든 계속 넘어갑니다. */
+    var n=shots.length,marks=[],busy=false,theta=30,shown=-1,lead=0,anim=0,timer=0,idle=0,quiet=-1,held=false,onscreen=true,spin=0,opened=false,winding=false;
+    var AUTO=3500,AFTER=2000,TURN=950,still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    for(var d=0;d<n;d++){var m=document.createElement('i');coverDots.appendChild(m);marks.push(m)}
+    var width=function(){return cover.clientWidth||1};
+    var pos=function(){return cover.scrollLeft/width()+lead};
+    var jump=function(left){quiet=left;cover.scrollLeft=left};
+    var draw=function(){
+      var p=pos(),i=winding?0:((Math.round(p)%n)+n)%n;
+      for(var k=0;k<n;k++){var off=(((k-p)%n)+n)%n;if(off>n/2)off-=n;var near=Math.abs(off)<1.6;shots[k].style.visibility=near?'visible':'hidden';shots[k].style.transform=near?'rotate('+(off*theta).toFixed(3)+'deg)':'';
+        if(near&&shots[k].getAttribute('loading')==='lazy')shots[k].setAttribute('loading','eager')}
+      if(i!==shown){shown=i;for(var q=0;q<n;q++)marks[q].className=q===i?'on':''}
+    };
+    /* 가운데 묶음 밖에 있으면 사진 수만큼 건너뛴 같은 자리로 옮깁니다. 넘기던 중간 위치는 그대로 지킵니다. */
+    var settle=function(){var i=Math.round(cover.scrollLeft/width()),shift=(2*n+(((i%n)+n)%n)-i)*width();if(shift)jump(cover.scrollLeft+shift);draw()};
+    /* 사진 한 장 사이의 각도: 옆 사진이 창(지수 5의 초타원)에 조금도 걸치지 않는 가장 작은 각. 옆 사진의 가까운 변 위 점들을 돌려 보며 창 안에 드는지 확인합니다. */
+    var apart=function(w,h,pivot){
+      var clear=function(deg){var t=deg*Math.PI/180,c=Math.cos(t),sn=Math.sin(t);
+        for(var k=0;k<=48;k++){var y0=pivot+h*k/48,x=-w/2*c+y0*sn,y=w/2*sn+y0*c,u=Math.abs(x)/(w/2*1.03),v=Math.abs(y-(pivot+h/2))/(h/2*1.03);if(Math.pow(u,5)+Math.pow(v,5)<1)return false}
+        return true};
+      if(!clear(89))return 90;
+      for(var lo=1,hi=89,n2=0;n2<14;n2++){var mid=(lo+hi)/2;if(clear(mid))hi=mid;else lo=mid}
+      return hi+.5};
+    var layout=function(){
+      var i=Math.round(cover.scrollLeft/width()),s=stage.getBoundingClientRect(),w=coverScene.getBoundingClientRect();
+      var gap=Math.max(24,window.innerHeight-(s.bottom+window.pageYOffset)),pivot=3*gap;
+      theta=apart(s.width,s.height,pivot);
+      stage.style.setProperty('--pivot',pivot.toFixed(1)+'px');
+      cover.style.left=(w.left-s.left).toFixed(1)+'px';cover.style.width=w.width.toFixed(1)+'px';
+      jump((2*n+(((i%n)+n)%n))*width());draw();
+    };
+    /* 한 장 넘기기: 스크롤 띠는 그대로 두고 사진만 돌린 뒤, 끝나면 띠 위치를 맞춥니다. 끝에서 살짝 넘어갔다 돌아와 홈에 앉습니다. */
+    var ease=function(t){var c=1.15,u=t-1;return 1+(c+1)*u*u*u+c*u*u};
+    var finish=function(){if(!anim)return;cancelAnimationFrame(anim);anim=0;var to=Math.round(cover.scrollLeft/width()+(lead>0?1:-1));lead=0;jump(to*width());settle()};
+    var go=function(dir,then){
+      finish();var t0=0;
+      var tick=function(t){if(!t0)t0=t;var f=Math.min(1,(t-t0)/TURN);lead=dir*(still?f:ease(f));if(f<1){draw();anim=requestAnimationFrame(tick)}else{lead=dir;finish();if(then)then()}};
+      lead=dir*1e-6;anim=requestAnimationFrame(tick);
+    };
+    var wait=function(ms){clearTimeout(timer);if(still)return;timer=setTimeout(function(){if(held||!opened||spin||!onscreen||document.hidden){wait(AFTER);return}wait(AUTO);go(1)},ms)};
+    var touched=function(){if(spin)endIntro();finish();wait(AFTER)};
+    cover.addEventListener('scroll',function(){
+      if(quiet>=0&&Math.abs(cover.scrollLeft-quiet)<1){quiet=-1;return}
+      quiet=-1;wait(AFTER);clearTimeout(idle);idle=setTimeout(function(){if(!held)settle()},160);
+      if(!busy){busy=true;requestAnimationFrame(function(){busy=false;draw()})}
+    },{passive:true});
+    cover.addEventListener('touchstart',function(){held=true;clearTimeout(idle);touched()},{passive:true});
+    ['touchend','touchcancel'].forEach(function(type){cover.addEventListener(type,function(){held=false;wait(AFTER);clearTimeout(idle);idle=setTimeout(function(){if(!held)settle()},400)},{passive:true})});
+    cover.addEventListener('wheel',function(){if(anim)touched()},{passive:true});
+    cover.addEventListener('click',function(e){var r=stage.getBoundingClientRect();clearTimeout(timer);if(spin)endIntro();go(e.clientX<r.left+r.width/2?-1:1,function(){wait(AFTER)})});
+    cover.addEventListener('keydown',function(e){var dir=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(dir){e.preventDefault();clearTimeout(timer);if(spin)endIntro();go(dir,function(){wait(AFTER)})}});
+    cover.addEventListener('scrollend',function(){if(!held&&!anim){clearTimeout(idle);settle()}});
+    if('IntersectionObserver' in window)new IntersectionObserver(function(en){onscreen=en[en.length-1].isIntersecting},{threshold:.5}).observe(coverScene);
+    window.addEventListener('resize',function(){if(spin)endIntro();finish();layout()});window.addEventListener('load',layout);
+    /* 여는 연출(다이얼 감기): 표지 사진을 모두 받아 그릴 준비가 끝나면, 사진들이 원 궤적으로 두 바퀴 빠르게 지나가다 느려지며 첫 사진이 홈에 앉습니다.
+       4초가 지나도 다 받지 못하면 감기는 건너뛰고, 첫 사진만 받는 대로 한 번 돌아 들어옵니다. 손을 대면 바로 끝냅니다. */
+    var SPIN=3400,LIMIT=4000;
+    var ready=function(img){return new Promise(function(done){var ok=function(){if(img.decode)img.decode().then(done,done);else done()};if(img.complete)ok();else{img.addEventListener('load',ok);img.addEventListener('error',done)}})};
+    var endIntro=function(){if(spin){cancelAnimationFrame(spin);spin=0;winding=false;lead=0;draw()}};
+    var open=function(from,ms){
+      if(opened)return;opened=true;stage.classList.remove('waiting');
+      if(still||held||window.pageYOffset>window.innerHeight*.5){draw();wait(AUTO);return}
+      var t0=0,tick=function(t){if(!t0)t0=t;var f=Math.min(1,(t-t0)/ms),u=1-f;lead=from*u*u*u*u;draw();if(f<1)spin=requestAnimationFrame(tick);else{spin=0;winding=false;lead=0;draw();wait(AUTO)}};
+      winding=true;lead=from;draw();spin=requestAnimationFrame(tick);
+    };
+    shots.forEach(function(img){img.setAttribute('loading','eager')});
+    layout();
+    var late=setTimeout(function(){ready(shots[0]).then(function(){open(-1,1100)})},LIMIT);
+    Promise.all(shots.map(ready)).then(function(){clearTimeout(late);open(-(2*n+.5),SPIN)});
+  }
+  var run=document.querySelector('.gallery-run');
+  if(run&&'IntersectionObserver' in window){var seen=new IntersectionObserver(function(entries){for(var i=0;i<entries.length;i++){if(entries[i].isIntersecting){carousels.forEach(warm);seen.disconnect();break}}},{rootMargin:'25% 0px'});seen.observe(run)}else{carousels.forEach(warm)}
+
+  /* 사진 위에서 두 손가락으로 벌리는 확대를 받지 않습니다. 사파리는 이 gesture 이벤트로, 다른 브라우저는 위 CSS의 touch-action으로 막습니다. */
+  ['gesturestart','gesturechange','gestureend'].forEach(function(type){document.addEventListener(type,function(e){var el=e.target&&(e.target.nodeType===1?e.target:e.target.parentElement);if(el&&el.closest&&el.closest('.photo-carousel,.cover-track'))e.preventDefault()},{passive:false})});
+})();
+</script>
+</body></html>
