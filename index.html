@@ -90,15 +90,10 @@ p,h1,h2,h3,figure{margin:0}
 .photo-card img{width:100%;height:100%;object-fit:contain;filter:saturate(.48)}
 .photo-card figcaption{position:absolute;right:calc(var(--cap-x,11px) + var(--fx,0px));bottom:calc(var(--cap-y,10px) + var(--fy,0px));padding:6px 9px;background:var(--chip);box-shadow:0 0 0 1px var(--chip-line);color:var(--ink);font-family:var(--serif);font-size:var(--t-micro);line-height:1.1;letter-spacing:.18em}
 .photo-carousel:focus-visible{outline:1px solid var(--ink-3);outline-offset:-1px}
-/* 사진 창: 회색 판이 지금 보이는 사진 크기에 맞춰 늘었다 줄었다 합니다. 스크립트가 사진 크기를 재서, 창 밖을 배경색 가리개 네 장(위 · 아래 · 왼쪽 · 오른쪽)으로 덮습니다.
-   가리개는 손가락을 받지 않으므로 창 밖을 밀어도 사진이 넘어갑니다. 스크립트가 없으면 회색 판이 자리를 다 채웁니다(예전 모습). */
-.carousel-mask,.carousel-ring{display:none;position:absolute;pointer-events:none}
-.carousel-mask{background:var(--panel);transform:scale(0);will-change:transform}
-.carousel-mask.t{inset:0 0 50%;transform-origin:50% 0}.carousel-mask.b{inset:50% 0 0;transform-origin:50% 100%}
-.carousel-mask.l{inset:0 50% 0 0;transform-origin:0 50%}.carousel-mask.r{inset:0 0 0 50%;transform-origin:100% 50%}
-.carousel-ring{inset:0;outline:1px solid var(--ink-3);outline-offset:-1px}
-.carousel-wrap.fit .carousel-mask{display:block}
-.carousel-wrap.fit .photo-carousel:focus-visible{outline:none}.carousel-wrap.fit .photo-carousel:focus-visible~.carousel-ring{display:block}
+/* 사진 자리: 스크립트가 사진마다 자리 안에 들어가는 크기를 재서(--fx · --fy = 좌우 · 위아래 여백) 사진을 그 크기로만 그립니다. 회색 판은 없애므로 사진 밖은 화면 배경 그대로입니다.
+   넘길 때는 사진이 제 크기 그대로 옆으로 지나갈 뿐, 크기가 변하는 움직임은 없습니다. 회색은 사진을 받는 동안 그 사진 자리에만 보입니다. 스크립트가 없으면 회색 판이 자리를 다 채웁니다. */
+.carousel-wrap.fit .photo-carousel{background:none}
+.carousel-wrap.fit .photo-card img{flex:none;width:calc(100% - var(--fx,0px)*2);height:calc(100% - var(--fy,0px)*2);object-fit:cover;background:var(--tray)}
 .photo-hint{flex:none;text-align:center;font-size:var(--t-micro);line-height:1.5;letter-spacing:.08em;color:var(--faint)}
 /* 마우스로 볼 때만 보이는 이전 · 다음 버튼 */
 .carousel-step{display:none}
@@ -513,42 +508,24 @@ html:not(.js) .address{padding-left:0}
   function current(c){return Math.max(0,Math.min(c.children.length-1,Math.round(c.scrollLeft/(c.clientWidth||1))))}
   function warm(c){var i=current(c);for(var k=i-1;k<=i+2;k++){var card=c.children[k],img=card&&card.querySelector('img');if(img&&img.getAttribute('loading')==='lazy'){img.setAttribute('loading','eager');if(img.decode)img.decode().catch(function(){})}}}
   function step(c,dir){c.scrollBy({left:dir*c.clientWidth,behavior:'smooth'})}
-  /* 사진 창: 사진마다 자리 안에 들어가는 크기를 재 두고(가로 사진은 낮게, 세로 사진은 높게), 넘어간 만큼 이웃한 두 크기 사이를 오갑니다.
-     손가락을 따라 그대로 움직이므로 따로 정한 시간이나 속도는 없습니다. 사진 번호표와 이전 · 다음 버튼도 창을 따라갑니다. */
-  function windowOf(c,wrap,prev,next){
-    var cards=Array.prototype.slice.call(c.children),n=cards.length,W=0,H=0,x=[],y=[],at=[],lx=-1,ly=-1;
+  /* 사진 자리: 사진마다 자리 안에 들어가는 크기를 재서(가로 사진은 낮게, 세로 사진은 높게) 그 여백을 --fx · --fy 로 넘깁니다. 사진과 번호표가 그 값을 씁니다.
+     화면 크기가 바뀔 때만 다시 잽니다. 넘기는 동안에는 아무것도 바꾸지 않습니다. */
+  function fitPhotos(c,wrap){
+    var cards=Array.prototype.slice.call(c.children),n=cards.length;
     var shape=cards.map(function(card){var img=card.querySelector('img'),w=img?+img.getAttribute('width'):0,h=img?+img.getAttribute('height'):0;return w>0&&h>0?w/h:0});
-    if(!n||shape.indexOf(0)>=0)return function(){};
-    var add=function(name){var m=document.createElement('i');m.className=name;m.setAttribute('aria-hidden','true');wrap.insertBefore(m,prev||null);return m};
-    var mask=['t','b','l','r'].map(function(k){return add('carousel-mask '+k)}),ring=add('carousel-ring');
-    var paint=function(){
-      if(!W||!H)return;
-      var s=c.scrollLeft,i=Math.max(0,Math.min(n-1,Math.floor(s/W)));
-      while(i>0&&s<at[i])i--;while(i<n-1&&s>=at[i+1])i++;
-      var j=Math.min(n-1,i+1),span=at[j]-at[i],f=span>0?Math.max(0,Math.min(1,(s-at[i])/span)):0;
-      if(f<.004)f=0;else if(f>.996)f=1;
-      var X=x[i]+(x[j]-x[i])*f,Y=y[i]+(y[j]-y[i])*f;
-      if(X===lx&&Y===ly)return;lx=X;ly=Y;
-      /* 가리개는 사진 가장자리를 반 픽셀 덮습니다. 멈춰 있을 때 회색 실선이 비치지 않게 하려는 것입니다. */
-      mask[0].style.transform=mask[1].style.transform='scaleY('+(Y>.01?Math.min(1,(Y+.5)*2/H):0)+')';
-      mask[2].style.transform=mask[3].style.transform='scaleX('+(X>.01?Math.min(1,(X+.5)*2/W):0)+')';
-      ring.style.top=ring.style.bottom=Y+'px';ring.style.left=ring.style.right=X+'px';
-      if(prev)prev.style.transform='translateX('+X+'px)';if(next)next.style.transform='translateX('+(-X)+'px)';
-    };
+    if(!n||shape.indexOf(0)>=0)return;
     var measure=function(){
-      W=c.clientWidth;H=c.clientHeight;if(!W||!H)return;
-      var k,o=cards[0].offsetLeft;for(k=0;k<n;k++)at[k]=cards[k].offsetLeft-o;
-      for(k=0;k<n;k++){var fw=Math.min(W,H*shape[k]);x[k]=(W-fw)/2;y[k]=(H-fw/shape[k])/2;cards[k].style.setProperty('--fx',x[k].toFixed(1)+'px');cards[k].style.setProperty('--fy',y[k].toFixed(1)+'px')}
-      wrap.classList.add('fit');lx=ly=-1;paint();
+      var W=c.clientWidth,H=c.clientHeight;if(!W||!H)return;
+      for(var k=0;k<n;k++){var fw=Math.min(W,H*shape[k]);cards[k].style.setProperty('--fx',((W-fw)/2).toFixed(1)+'px');cards[k].style.setProperty('--fy',((H-fw/shape[k])/2).toFixed(1)+'px')}
+      wrap.classList.add('fit');
     };
     measure();
     if('ResizeObserver' in window)new ResizeObserver(measure).observe(c);else window.addEventListener('resize',measure);
-    return paint;
   }
   carousels.forEach(function(c){
     var ticking=false,wrap=c.parentNode,prev=wrap.querySelector('.carousel-step.prev'),next=wrap.querySelector('.carousel-step.next');
-    var paint=windowOf(c,wrap,prev,next);
-    c.addEventListener('scroll',function(){paint();if(!ticking){ticking=true;requestAnimationFrame(function(){ticking=false;warm(c)})}},{passive:true});
+    fitPhotos(c,wrap);
+    c.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(function(){ticking=false;warm(c)})}},{passive:true});
     c.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();step(c,1)}else if(e.key==='ArrowLeft'){e.preventDefault();step(c,-1)}});
     if(prev)prev.addEventListener('click',function(){step(c,-1)});
     if(next)next.addEventListener('click',function(){step(c,1)});
