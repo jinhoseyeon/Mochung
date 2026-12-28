@@ -95,12 +95,30 @@ p,h1,h2,h3,figure{margin:0}
 .carousel-wrap.fit .photo-carousel{background:none}
 .carousel-wrap.fit .photo-card img{flex:none;width:calc(100% - var(--fx,0px)*2);height:calc(100% - var(--fy,0px)*2);object-fit:cover;background:var(--tray)}
 .photo-hint{flex:none;text-align:center;font-size:var(--t-micro);line-height:1.5;letter-spacing:.08em;color:var(--faint)}
-/* 마우스로 볼 때만 보이는 이전 · 다음 버튼 */
+/* 마우스로 볼 때만 있는 것: 이전 · 다음 버튼과, 사진을 마우스로 끌어 넘기기.
+   버튼은 마우스를 움직이면 나오고, 넘긴 뒤 1초가 지나면 사라집니다(.quiet). 사진을 보는 데 걸리지 않게 하려는 것입니다. */
 .carousel-step{display:none}
 @media(hover:hover) and (pointer:fine){
-  .carousel-step{display:grid;place-items:center;position:absolute;top:50%;width:40px;height:40px;margin-top:-20px;border-radius:50%;background:var(--chip);box-shadow:0 0 0 1px var(--chip-line);font-size:19px;line-height:1;color:var(--ink-2)}
+  .carousel-step{display:grid;place-items:center;position:absolute;top:50%;width:40px;height:40px;margin-top:-20px;border-radius:50%;background:var(--chip);box-shadow:0 0 0 1px var(--chip-line);font-size:19px;line-height:1;color:var(--ink-2);transition:opacity .45s ease}
   .carousel-step.prev{left:10px}.carousel-step.next{right:10px}
+  .carousel-wrap.quiet .carousel-step:not(:focus-visible){opacity:0}
+  .photo-carousel{cursor:grab;-webkit-user-select:none;user-select:none}
+  .photo-carousel.dragging{cursor:grabbing}
 }
+/* 마우스로 끄는 동안과 놓은 뒤 제자리로 가는 동안에는 제자리 맞춤을 끕니다(손을 그대로 따라가게) */
+.photo-carousel.dragging{scroll-snap-type:none}
+/* 번호로 바로 가기: 사진 번호표(09 / 48)를 누르면 번호를 적는 칸이 뜹니다. 휴대폰에서는 키보드에 가리지 않게 사진 자리 맨 위에, 마우스로 볼 때는 번호표 자리에 뜹니다.
+   적는 글자는 16px입니다(아이폰은 그보다 작은 입력 칸을 누르면 화면을 확대합니다). */
+.photo-card figcaption{cursor:pointer}
+.photo-card figcaption::after{content:'';position:absolute;inset:-12px}
+.jump{position:absolute;z-index:2;top:10px;right:calc(var(--cap-x,11px) + var(--fx,0px));display:flex;align-items:stretch;height:40px;background:#fff;box-shadow:0 0 0 1px var(--chip-line),0 6px 18px rgba(23,22,20,.1);color:var(--ink);font-family:var(--serif)}
+.jump[hidden]{display:none}
+.jump-n{width:2.4em;margin:7px 0 7px 12px;padding:0;border:0;border-bottom:1px solid var(--border);border-radius:0;background:none;color:inherit;font-family:inherit;font-size:16px;line-height:1.2;text-align:center;letter-spacing:.06em;-webkit-appearance:none;appearance:none;outline:none}
+.jump-n:focus{border-bottom-color:var(--ink)}
+.jump-of{align-self:center;margin:0 12px 0 7px;font-size:var(--t-small);letter-spacing:.18em;white-space:nowrap}
+.jump-go{padding:0 14px;border-left:1px solid var(--hairline);font-family:var(--sans);font-size:var(--t-small);letter-spacing:.04em;color:var(--ink-2)}
+.jump-go:focus-visible{outline:1px solid var(--ink-3);outline-offset:-3px}
+@media(hover:hover) and (pointer:fine){.jump{top:auto;bottom:calc(var(--cap-y,10px) + var(--fy,0px) - 7px)}}
 .gallery-tabs{position:relative;width:224px;max-width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:12px auto 0}
 .gallery-tabs a{display:block;text-align:center;padding:10px 6px 14px;font-size:var(--t-small);line-height:1.3;letter-spacing:.16em;text-indent:.16em;color:var(--faint)}
 .gallery-tabs a:first-child{color:var(--ink);font-weight:700}
@@ -248,7 +266,7 @@ html:not(.js) .address{padding-left:0}
   .gift-lead{line-height:1.5}.gift-lead br{display:none}.accounts{margin-top:6px;gap:6px;max-width:520px;grid-template-columns:1fr 1fr;align-items:start}.account-group summary{padding:5px 12px 5px 10px}.account{padding:0 10px 6px}.account-row{margin-top:2px;min-height:28px}.account-row+.account-who{margin-top:5px}.account-copy{width:30px;height:28px}
   .thanks-title{margin-top:4px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scene-inner{animation:none!important}.photo-set.studio,.photo-set.snap,.tab-underline{animation-timing-function:steps(1,end)!important}.copy-status,.top-menu-mark,.cover-dots i{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scene-inner{animation:none!important}.photo-set.studio,.photo-set.snap,.tab-underline{animation-timing-function:steps(1,end)!important}.copy-status,.top-menu-mark,.cover-dots i,.carousel-step{transition:none}}
 </style></head><body><main class="site">
 
 <section aria-label="표지" class="scene cover" id="cover"><div class="scene-inner">
@@ -258,7 +276,7 @@ html:not(.js) .address{padding-left:0}
 <!-- ▼ 표지 사진 목록 (한 줄 = 한 장, 위에서부터 차례로 넘어갑니다)
      · 사진을 바꾸려면 그 줄의 src(파일)와 alt(사진 설명)만 고칩니다. 장수를 바꾸려면 둘째 줄부터 통째로 지우거나 복사해 넣습니다(3장 이상). 순서 표시와 넘김 칸은 장수에 맞춰 자동으로 만들어집니다.
      · 세로로 긴 창(2:3)에 가운데를 맞춰 채웁니다. 가로 사진은 양옆이 잘려 가운데 44%만 보입니다.
-     · 파일 번호는 갤러리 화면에 보이는 번호와 앞쪽 몇 장이 다릅니다: 스튜디오 화면 1번 = studio/04.webp, 2~4번 = 01~03.webp / 스냅 화면 1번 = snap/02.webp, 2번 = 01.webp. 그 뒤로는 번호가 같습니다.
+     · 파일 이름의 번호는 갤러리 화면에 보이는 번호와 다를 수 있습니다. 아래 갤러리 부분에서 aria-label="스냅 9 / 48" 같은 줄을 찾으면 그 사진의 src(파일)가 나옵니다.
      · 첫 줄 사진을 바꾸면 맨 위 head 안의 rel="preload" 주소도 같은 파일로 바꿉니다. -->
 <img alt="계단에서 손을 잡고 서로 바라보는 두 사람" class="cover-image" decoding="sync" draggable="false" src="photos/cover.webp"/>
 <img alt="실내 계단에서 손을 잡고 서로 바라보는 두 사람" class="cover-image" decoding="async" draggable="false" loading="lazy" src="photos/studio/23.webp"/>
@@ -322,58 +340,54 @@ html:not(.js) .address{padding-left:0}
 <p aria-hidden="true" class="photo-hint">‹  옆으로 넘겨 보세요  ›</p></div>
 <div aria-label="스냅 사진" class="photo-set snap"><div class="fallback-title"><a href="#studio-stop">스튜디오</a><strong>스냅</strong></div>
 <div class="carousel-wrap"><div aria-label="스냅 사진: 옆으로 넘겨 보기" class="photo-carousel" tabindex="0">
-<figure aria-label="스냅 1 / 52" class="photo-card"><img alt="바다를 배경으로 난간에 기대 마주 보는 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/02.webp" width="1201"/><figcaption>01 / 52</figcaption></figure>
-<figure aria-label="스냅 2 / 52" class="photo-card"><img alt="바다가 보이는 전망대 난간 앞에 선 두 사람" decoding="async" draggable="false" height="1201" loading="lazy" src="photos/snap/01.webp" width="1800"/><figcaption>02 / 52</figcaption></figure>
-<figure aria-label="스냅 3 / 52" class="photo-card"><img alt="붉은 지붕 마을이 내려다보이는 전망대에 선 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/03.webp" width="1201"/><figcaption>03 / 52</figcaption></figure>
-<figure aria-label="스냅 4 / 52" class="photo-card"><img alt="전망대에서 꼭 안은 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/04.webp" width="1201"/><figcaption>04 / 52</figcaption></figure>
-<figure aria-label="스냅 5 / 52" class="photo-card"><img alt="붉은 지붕 마을을 배경으로 손을 잡은 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/05.webp" width="1201"/><figcaption>05 / 52</figcaption></figure>
-<figure aria-label="스냅 6 / 52" class="photo-card"><img alt="벽화가 있는 언덕길을 걷는 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/06.webp" width="1201"/><figcaption>06 / 52</figcaption></figure>
-<figure aria-label="스냅 7 / 52" class="photo-card"><img alt="난간에 기대어 웃는 신부" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/07.webp" width="1201"/><figcaption>07 / 52</figcaption></figure>
-<figure aria-label="스냅 8 / 52" class="photo-card"><img alt="먼 풍경을 바라보는 신랑의 뒷모습" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/08.webp" width="1201"/><figcaption>08 / 52</figcaption></figure>
-<figure aria-label="스냅 9 / 52" class="photo-card"><img alt="전망대 난간에 기대어 선 신랑" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/09.webp" width="1201"/><figcaption>09 / 52</figcaption></figure>
-<figure aria-label="스냅 10 / 52" class="photo-card"><img alt="햇빛을 가리며 언덕길을 걷는 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/10.webp" width="1201"/><figcaption>10 / 52</figcaption></figure>
-<figure aria-label="스냅 11 / 52" class="photo-card"><img alt="면사포를 쓴 신부와 마주 선 신랑" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/11.webp" width="1201"/><figcaption>11 / 52</figcaption></figure>
-<figure aria-label="스냅 12 / 52" class="photo-card"><img alt="선글라스를 쓰고 손을 잡고 걷는 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/12.webp" width="1201"/><figcaption>12 / 52</figcaption></figure>
-<figure aria-label="스냅 13 / 52" class="photo-card"><img alt="벽화 앞에서 드레스 자락을 날리는 신부와 신랑" decoding="async" draggable="false" height="1201" loading="lazy" src="photos/snap/13.webp" width="1800"/><figcaption>13 / 52</figcaption></figure>
-<figure aria-label="스냅 14 / 52" class="photo-card"><img alt="벽화 앞에서 마주 안은 두 사람" decoding="async" draggable="false" height="1201" loading="lazy" src="photos/snap/14.webp" width="1800"/><figcaption>14 / 52</figcaption></figure>
-<figure aria-label="스냅 15 / 52" class="photo-card"><img alt="벽화 앞에 앉은 면사포를 쓴 신부" decoding="async" draggable="false" height="1201" loading="lazy" src="photos/snap/15.webp" width="1800"/><figcaption>15 / 52</figcaption></figure>
-<figure aria-label="스냅 16 / 52" class="photo-card"><img alt="부케를 번쩍 든 신부와 선글라스를 쓴 신랑" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/16.webp" width="1201"/><figcaption>16 / 52</figcaption></figure>
-<figure aria-label="스냅 17 / 52" class="photo-card"><img alt="선글라스를 쓰고 언덕길을 내려오는 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/17.webp" width="1201"/><figcaption>17 / 52</figcaption></figure>
-<figure aria-label="스냅 18 / 52" class="photo-card"><img alt="길 위에서 장난스럽게 안긴 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/18.webp" width="1201"/><figcaption>18 / 52</figcaption></figure>
-<figure aria-label="스냅 19 / 52" class="photo-card"><img alt="석조 건물 앞을 걷는 흰 옷차림의 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/19.webp" width="1201"/><figcaption>19 / 52</figcaption></figure>
-<figure aria-label="스냅 20 / 52" class="photo-card"><img alt="석조 건물 담장 앞에서 이마를 맞댄 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/20.webp" width="1201"/><figcaption>20 / 52</figcaption></figure>
-<figure aria-label="스냅 21 / 52" class="photo-card"><img alt="돌담 앞에서 꽃다발을 들고 웃는 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/21.webp" width="1201"/><figcaption>21 / 52</figcaption></figure>
-<figure aria-label="스냅 22 / 52" class="photo-card"><img alt="꽃다발을 들고 웃으며 걷는 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/22.webp" width="1201"/><figcaption>22 / 52</figcaption></figure>
-<figure aria-label="스냅 23 / 52" class="photo-card"><img alt="담장 앞에서 꽃다발을 들고 마주 보는 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/23.webp" width="1201"/><figcaption>23 / 52</figcaption></figure>
-<figure aria-label="스냅 24 / 52" class="photo-card"><img alt="꽃다발을 든 신부와 뒤에 기대어 선 신랑" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/24.webp" width="1201"/><figcaption>24 / 52</figcaption></figure>
-<figure aria-label="스냅 25 / 52" class="photo-card"><img alt="오래된 건물 앞 길을 건너는 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/25.webp" width="1201"/><figcaption>25 / 52</figcaption></figure>
-<figure aria-label="스냅 26 / 52" class="photo-card"><img alt="면사포 속에서 안은 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/26.webp" width="1201"/><figcaption>26 / 52</figcaption></figure>
-<figure aria-label="스냅 27 / 52" class="photo-card"><img alt="면사포를 길게 드리운 신부" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/27.webp" width="1201"/><figcaption>27 / 52</figcaption></figure>
-<figure aria-label="스냅 28 / 52" class="photo-card"><img alt="석조 건물 아치문 앞에 선 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/28.webp" width="1201"/><figcaption>28 / 52</figcaption></figure>
-<figure aria-label="스냅 29 / 52" class="photo-card"><img alt="석조 건물 옆 길을 걷는 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/29.webp" width="1201"/><figcaption>29 / 52</figcaption></figure>
-<figure aria-label="스냅 30 / 52" class="photo-card"><img alt="오래된 건물 앞 횡단보도를 건너는 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/30.webp" width="1201"/><figcaption>30 / 52</figcaption></figure>
-<figure aria-label="스냅 31 / 52" class="photo-card"><img alt="빨간 버스 앞에 선 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/31.webp" width="1201"/><figcaption>31 / 52</figcaption></figure>
-<figure aria-label="스냅 32 / 52" class="photo-card"><img alt="석조 건물 앞을 걸어가는 두 사람의 뒷모습" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/32.webp" width="1201"/><figcaption>32 / 52</figcaption></figure>
-<figure aria-label="스냅 33 / 52" class="photo-card"><img alt="석조 건물 모퉁이에 선 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/33.webp" width="1201"/><figcaption>33 / 52</figcaption></figure>
-<figure aria-label="스냅 34 / 52" class="photo-card"><img alt="버스가 지나는 거리에서 꽃다발을 든 두 사람" decoding="async" draggable="false" height="1201" loading="lazy" src="photos/snap/34.webp" width="1800"/><figcaption>34 / 52</figcaption></figure>
-<figure aria-label="스냅 35 / 52" class="photo-card"><img alt="검은 모래 해변에서 흰 꽃 사이에 안고 선 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/35.webp" width="1201"/><figcaption>35 / 52</figcaption></figure>
-<figure aria-label="스냅 36 / 52" class="photo-card"><img alt="파도가 밀려오는 검은 해변의 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/36.webp" width="1201"/><figcaption>36 / 52</figcaption></figure>
-<figure aria-label="스냅 37 / 52" class="photo-card"><img alt="해변에서 흰 꽃을 앞에 두고 마주 선 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/37.webp" width="1201"/><figcaption>37 / 52</figcaption></figure>
-<figure aria-label="스냅 38 / 52" class="photo-card"><img alt="바위섬이 보이는 해변에서 안고 선 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/38.webp" width="1201"/><figcaption>38 / 52</figcaption></figure>
-<figure aria-label="스냅 39 / 52" class="photo-card"><img alt="해변에서 두 팔을 벌린 신부와 신랑" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/39.webp" width="1200"/><figcaption>39 / 52</figcaption></figure>
-<figure aria-label="스냅 40 / 52" class="photo-card"><img alt="면사포 속에서 얼굴을 맞댄 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/40.webp" width="1201"/><figcaption>40 / 52</figcaption></figure>
-<figure aria-label="스냅 41 / 52" class="photo-card"><img alt="해변에서 꼭 안은 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/41.webp" width="1201"/><figcaption>41 / 52</figcaption></figure>
-<figure aria-label="스냅 42 / 52" class="photo-card"><img alt="바닷바람에 날리는 면사포를 든 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/42.webp" width="1201"/><figcaption>42 / 52</figcaption></figure>
-<figure aria-label="스냅 43 / 52" class="photo-card"><img alt="면사포가 날리는 해변에서 안은 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/43.webp" width="1201"/><figcaption>43 / 52</figcaption></figure>
-<figure aria-label="스냅 44 / 52" class="photo-card"><img alt="바다를 배경으로 마주 안고 웃는 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/44.webp" width="1201"/><figcaption>44 / 52</figcaption></figure>
-<figure aria-label="스냅 45 / 52" class="photo-card"><img alt="면사포 속에서 이마를 맞댄 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/45.webp" width="1201"/><figcaption>45 / 52</figcaption></figure>
-<figure aria-label="스냅 46 / 52" class="photo-card"><img alt="해변을 걷는 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/46.webp" width="1201"/><figcaption>46 / 52</figcaption></figure>
-<figure aria-label="스냅 47 / 52" class="photo-card"><img alt="바다를 배경으로 가까이 선 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/47.webp" width="1201"/><figcaption>47 / 52</figcaption></figure>
-<figure aria-label="스냅 48 / 52" class="photo-card"><img alt="흰 꽃이 놓인 해변에 선 두 사람" decoding="async" draggable="false" height="1201" loading="lazy" src="photos/snap/48.webp" width="1800"/><figcaption>48 / 52</figcaption></figure>
-<figure aria-label="스냅 49 / 52" class="photo-card"><img alt="면사포 속에서 흰 꽃 사이에 앉은 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/49.webp" width="1201"/><figcaption>49 / 52</figcaption></figure>
-<figure aria-label="스냅 50 / 52" class="photo-card"><img alt="바다 앞에서 마주 선 신랑과 면사포를 쓴 신부" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/50.webp" width="1201"/><figcaption>50 / 52</figcaption></figure>
-<figure aria-label="스냅 51 / 52" class="photo-card"><img alt="흰 꽃 사이에 앉은 면사포를 쓴 신부" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/51.webp" width="1201"/><figcaption>51 / 52</figcaption></figure>
-<figure aria-label="스냅 52 / 52" class="photo-card"><img alt="해변에서 조금 떨어져 마주 선 두 사람" decoding="async" draggable="false" height="1201" loading="lazy" src="photos/snap/52.webp" width="1800"/><figcaption>52 / 52</figcaption></figure>
+<figure aria-label="스냅 1 / 48" class="photo-card"><img alt="바다를 배경으로 난간에 기대 마주 보는 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/02.webp" width="1201"/><figcaption>01 / 48</figcaption></figure>
+<figure aria-label="스냅 2 / 48" class="photo-card"><img alt="바다가 보이는 전망대 난간 앞에 선 두 사람" decoding="async" draggable="false" height="1201" loading="lazy" src="photos/snap/01.webp" width="1800"/><figcaption>02 / 48</figcaption></figure>
+<figure aria-label="스냅 3 / 48" class="photo-card"><img alt="붉은 지붕 마을이 내려다보이는 전망대에 선 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/03.webp" width="1201"/><figcaption>03 / 48</figcaption></figure>
+<figure aria-label="스냅 4 / 48" class="photo-card"><img alt="전망대에서 꼭 안은 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/04.webp" width="1201"/><figcaption>04 / 48</figcaption></figure>
+<figure aria-label="스냅 5 / 48" class="photo-card"><img alt="붉은 지붕 마을을 배경으로 손을 잡은 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/05.webp" width="1201"/><figcaption>05 / 48</figcaption></figure>
+<figure aria-label="스냅 6 / 48" class="photo-card"><img alt="벽화가 있는 언덕길을 걷는 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/06.webp" width="1201"/><figcaption>06 / 48</figcaption></figure>
+<figure aria-label="스냅 7 / 48" class="photo-card"><img alt="전망대 난간에 기대어 선 신랑" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/09.webp" width="1201"/><figcaption>07 / 48</figcaption></figure>
+<figure aria-label="스냅 8 / 48" class="photo-card"><img alt="햇빛을 가리며 언덕길을 걷는 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/10.webp" width="1201"/><figcaption>08 / 48</figcaption></figure>
+<figure aria-label="스냅 9 / 48" class="photo-card"><img alt="면사포를 쓴 신부와 마주 선 신랑" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/11.webp" width="1201"/><figcaption>09 / 48</figcaption></figure>
+<figure aria-label="스냅 10 / 48" class="photo-card"><img alt="선글라스를 쓰고 손을 잡고 걷는 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/12.webp" width="1201"/><figcaption>10 / 48</figcaption></figure>
+<figure aria-label="스냅 11 / 48" class="photo-card"><img alt="벽화 앞에서 드레스 자락을 날리는 신부와 신랑" decoding="async" draggable="false" height="1201" loading="lazy" src="photos/snap/13.webp" width="1800"/><figcaption>11 / 48</figcaption></figure>
+<figure aria-label="스냅 12 / 48" class="photo-card"><img alt="벽화 앞에서 마주 안은 두 사람" decoding="async" draggable="false" height="1201" loading="lazy" src="photos/snap/14.webp" width="1800"/><figcaption>12 / 48</figcaption></figure>
+<figure aria-label="스냅 13 / 48" class="photo-card"><img alt="부케를 번쩍 든 신부와 선글라스를 쓴 신랑" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/16.webp" width="1201"/><figcaption>13 / 48</figcaption></figure>
+<figure aria-label="스냅 14 / 48" class="photo-card"><img alt="선글라스를 쓰고 언덕길을 내려오는 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/17.webp" width="1201"/><figcaption>14 / 48</figcaption></figure>
+<figure aria-label="스냅 15 / 48" class="photo-card"><img alt="길 위에서 장난스럽게 안긴 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/18.webp" width="1201"/><figcaption>15 / 48</figcaption></figure>
+<figure aria-label="스냅 16 / 48" class="photo-card"><img alt="석조 건물 앞을 걷는 흰 옷차림의 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/19.webp" width="1201"/><figcaption>16 / 48</figcaption></figure>
+<figure aria-label="스냅 17 / 48" class="photo-card"><img alt="석조 건물 담장 앞에서 이마를 맞댄 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/20.webp" width="1201"/><figcaption>17 / 48</figcaption></figure>
+<figure aria-label="스냅 18 / 48" class="photo-card"><img alt="돌담 앞에서 꽃다발을 들고 웃는 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/21.webp" width="1201"/><figcaption>18 / 48</figcaption></figure>
+<figure aria-label="스냅 19 / 48" class="photo-card"><img alt="꽃다발을 들고 웃으며 걷는 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/22.webp" width="1201"/><figcaption>19 / 48</figcaption></figure>
+<figure aria-label="스냅 20 / 48" class="photo-card"><img alt="담장 앞에서 꽃다발을 들고 마주 보는 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/23.webp" width="1201"/><figcaption>20 / 48</figcaption></figure>
+<figure aria-label="스냅 21 / 48" class="photo-card"><img alt="꽃다발을 든 신부와 뒤에 기대어 선 신랑" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/24.webp" width="1201"/><figcaption>21 / 48</figcaption></figure>
+<figure aria-label="스냅 22 / 48" class="photo-card"><img alt="오래된 건물 앞 길을 건너는 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/25.webp" width="1201"/><figcaption>22 / 48</figcaption></figure>
+<figure aria-label="스냅 23 / 48" class="photo-card"><img alt="면사포 속에서 안은 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/26.webp" width="1201"/><figcaption>23 / 48</figcaption></figure>
+<figure aria-label="스냅 24 / 48" class="photo-card"><img alt="면사포를 길게 드리운 신부" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/27.webp" width="1201"/><figcaption>24 / 48</figcaption></figure>
+<figure aria-label="스냅 25 / 48" class="photo-card"><img alt="석조 건물 아치문 앞에 선 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/28.webp" width="1201"/><figcaption>25 / 48</figcaption></figure>
+<figure aria-label="스냅 26 / 48" class="photo-card"><img alt="석조 건물 옆 길을 걷는 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/29.webp" width="1201"/><figcaption>26 / 48</figcaption></figure>
+<figure aria-label="스냅 27 / 48" class="photo-card"><img alt="오래된 건물 앞 횡단보도를 건너는 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/30.webp" width="1201"/><figcaption>27 / 48</figcaption></figure>
+<figure aria-label="스냅 28 / 48" class="photo-card"><img alt="빨간 버스 앞에 선 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/31.webp" width="1201"/><figcaption>28 / 48</figcaption></figure>
+<figure aria-label="스냅 29 / 48" class="photo-card"><img alt="석조 건물 앞을 걸어가는 두 사람의 뒷모습" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/32.webp" width="1201"/><figcaption>29 / 48</figcaption></figure>
+<figure aria-label="스냅 30 / 48" class="photo-card"><img alt="석조 건물 모퉁이에 선 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/33.webp" width="1201"/><figcaption>30 / 48</figcaption></figure>
+<figure aria-label="스냅 31 / 48" class="photo-card"><img alt="버스가 지나는 거리에서 꽃다발을 든 두 사람" decoding="async" draggable="false" height="1201" loading="lazy" src="photos/snap/34.webp" width="1800"/><figcaption>31 / 48</figcaption></figure>
+<figure aria-label="스냅 32 / 48" class="photo-card"><img alt="검은 모래 해변에서 흰 꽃 사이에 안고 선 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/35.webp" width="1201"/><figcaption>32 / 48</figcaption></figure>
+<figure aria-label="스냅 33 / 48" class="photo-card"><img alt="파도가 밀려오는 검은 해변의 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/36.webp" width="1201"/><figcaption>33 / 48</figcaption></figure>
+<figure aria-label="스냅 34 / 48" class="photo-card"><img alt="해변에서 흰 꽃을 앞에 두고 마주 선 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/37.webp" width="1201"/><figcaption>34 / 48</figcaption></figure>
+<figure aria-label="스냅 35 / 48" class="photo-card"><img alt="바위섬이 보이는 해변에서 안고 선 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/38.webp" width="1201"/><figcaption>35 / 48</figcaption></figure>
+<figure aria-label="스냅 36 / 48" class="photo-card"><img alt="해변에서 두 팔을 벌린 신부와 신랑" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/39.webp" width="1200"/><figcaption>36 / 48</figcaption></figure>
+<figure aria-label="스냅 37 / 48" class="photo-card"><img alt="면사포 속에서 얼굴을 맞댄 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/40.webp" width="1201"/><figcaption>37 / 48</figcaption></figure>
+<figure aria-label="스냅 38 / 48" class="photo-card"><img alt="해변에서 꼭 안은 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/41.webp" width="1201"/><figcaption>38 / 48</figcaption></figure>
+<figure aria-label="스냅 39 / 48" class="photo-card"><img alt="바닷바람에 날리는 면사포를 든 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/42.webp" width="1201"/><figcaption>39 / 48</figcaption></figure>
+<figure aria-label="스냅 40 / 48" class="photo-card"><img alt="면사포가 날리는 해변에서 안은 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/43.webp" width="1201"/><figcaption>40 / 48</figcaption></figure>
+<figure aria-label="스냅 41 / 48" class="photo-card"><img alt="바다를 배경으로 마주 안고 웃는 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/44.webp" width="1201"/><figcaption>41 / 48</figcaption></figure>
+<figure aria-label="스냅 42 / 48" class="photo-card"><img alt="면사포 속에서 이마를 맞댄 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/45.webp" width="1201"/><figcaption>42 / 48</figcaption></figure>
+<figure aria-label="스냅 43 / 48" class="photo-card"><img alt="해변을 걷는 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/46.webp" width="1201"/><figcaption>43 / 48</figcaption></figure>
+<figure aria-label="스냅 44 / 48" class="photo-card"><img alt="흰 꽃이 놓인 해변에 선 두 사람" decoding="async" draggable="false" height="1201" loading="lazy" src="photos/snap/48.webp" width="1800"/><figcaption>44 / 48</figcaption></figure>
+<figure aria-label="스냅 45 / 48" class="photo-card"><img alt="면사포 속에서 흰 꽃 사이에 앉은 두 사람" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/49.webp" width="1201"/><figcaption>45 / 48</figcaption></figure>
+<figure aria-label="스냅 46 / 48" class="photo-card"><img alt="바다 앞에서 마주 선 신랑과 면사포를 쓴 신부" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/50.webp" width="1201"/><figcaption>46 / 48</figcaption></figure>
+<figure aria-label="스냅 47 / 48" class="photo-card"><img alt="흰 꽃 사이에 앉은 면사포를 쓴 신부" decoding="async" draggable="false" height="1800" loading="lazy" src="photos/snap/51.webp" width="1201"/><figcaption>47 / 48</figcaption></figure>
+<figure aria-label="스냅 48 / 48" class="photo-card"><img alt="해변에서 조금 떨어져 마주 선 두 사람" decoding="async" draggable="false" height="1201" loading="lazy" src="photos/snap/52.webp" width="1800"/><figcaption>48 / 48</figcaption></figure>
 </div><button aria-label="이전 사진" class="carousel-step prev" type="button">‹</button><button aria-label="다음 사진" class="carousel-step next" type="button">›</button></div>
 <p aria-hidden="true" class="photo-hint">‹  옆으로 넘겨 보세요  ›</p></div>
 </div>
@@ -507,7 +521,65 @@ html:not(.js) .address{padding-left:0}
   var carousels=Array.prototype.slice.call(document.querySelectorAll('.photo-carousel'));
   function current(c){return Math.max(0,Math.min(c.children.length-1,Math.round(c.scrollLeft/(c.clientWidth||1))))}
   function warm(c){var i=current(c);for(var k=i-1;k<=i+2;k++){var card=c.children[k],img=card&&card.querySelector('img');if(img&&img.getAttribute('loading')==='lazy'){img.setAttribute('loading','eager');if(img.decode)img.decode().catch(function(){})}}}
-  function step(c,dir){c.scrollBy({left:dir*c.clientWidth,behavior:'smooth'})}
+  function step(c,dir){c.classList.remove('dragging');c.scrollBy({left:dir*c.clientWidth,behavior:'smooth'})}
+  function place(c,i){return c.children[i].offsetLeft-c.children[0].offsetLeft}
+  /* 마우스로 끌어 넘기기. 손가락과 트랙패드는 브라우저가 알아서 넘겨 주지만, 마우스로 끄는 것은 받아 주지 않아서 따로 넣습니다.
+     끄는 동안에는 사진이 마우스를 그대로 따라오고, 놓으면 넉넉히(자리 너비의 5분의 1 넘게) 끌었거나 빠르게 튕겼을 때 한 장 넘어가고 아니면 제자리로 돌아옵니다. */
+  function dragToTurn(c){
+    var on=false,moved=false,x0=0,s0=0,lx=0,lt=0,v=0,settle=0,calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+    var snap=function(){clearTimeout(settle);c.classList.remove('dragging')};
+    c.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button!==0)return;on=true;moved=false;x0=lx=e.clientX;lt=e.timeStamp;v=0;s0=c.scrollLeft});
+    window.addEventListener('pointermove',function(e){
+      if(!on)return;var dx=e.clientX-x0;
+      if(!moved){if(Math.abs(dx)<5)return;moved=true;clearTimeout(settle);c.classList.add('dragging')}
+      if(e.timeStamp>lt){v=.6*v+.4*(e.clientX-lx)/(e.timeStamp-lt);lx=e.clientX;lt=e.timeStamp}
+      c.scrollLeft=s0-dx;
+    });
+    var end=function(e){
+      if(!on)return;on=false;if(!moved)return;
+      var n=c.children.length,from=Math.max(0,Math.min(n-1,Math.round(s0/(c.clientWidth||1)))),dx=e.clientX-x0,to=from;
+      if(e.type==='pointerup'&&(Math.abs(dx)>c.clientWidth*.2||Math.abs(v)>.4))to=Math.max(0,Math.min(n-1,from+(dx<0?1:-1)));
+      c.scrollTo({left:place(c,to),behavior:calm?'auto':'smooth'});
+      settle=setTimeout(snap,'onscrollend' in window?900:1200);
+    };
+    window.addEventListener('pointerup',end);window.addEventListener('pointercancel',end);
+    if('onscrollend' in window)c.addEventListener('scrollend',function(){if(!on&&c.classList.contains('dragging'))snap()});
+    /* 끌고 난 끝에 따라오는 클릭은 받지 않습니다(끌다가 번호표 위에서 놓아도 번호 칸이 뜨지 않게) */
+    c.addEventListener('click',function(e){if(moved){moved=false;e.stopPropagation();e.preventDefault()}},true);
+  }
+  /* 번호로 바로 가기. 번호표를 누르면 지금 번호가 적힌 칸이 뜨고, 번호를 고쳐 '이동'을 누르면(키보드의 이동 · 완료 · Enter도 같음) 그 사진으로 갑니다.
+     바깥을 누르거나 Esc를 누르면 옮기지 않고 닫습니다. 범위를 넘는 번호는 마지막 사진으로 갑니다. */
+  function jumpByNumber(c,wrap){
+    var n=c.children.length,digits=String(n).length,form=document.createElement('form');
+    form.className='jump';form.hidden=true;form.noValidate=true;form.setAttribute('aria-label','사진 번호로 이동');
+    form.innerHTML='<input aria-label="몇 번 사진으로 갈까요 (1부터 '+n+'까지)" autocomplete="off" class="jump-n" enterkeyhint="go" inputmode="numeric" maxlength="'+digits+'" pattern="[0-9]*" type="text"/><span aria-hidden="true" class="jump-of">/ '+(n<10?'0':'')+n+'</span><button class="jump-go" type="submit">이동</button>';
+    wrap.appendChild(form);
+    var input=form.querySelector('input');
+    var close=function(){form.hidden=true};
+    var go=function(){
+      var v=parseInt(input.value,10);close();
+      if(!(v>=1))return;
+      c.classList.remove('dragging');c.scrollLeft=place(c,Math.min(n,v)-1);
+    };
+    var open=function(){
+      var i=current(c),card=c.children[i];
+      form.style.setProperty('--fx',card.style.getPropertyValue('--fx')||'0px');form.style.setProperty('--fy',card.style.getPropertyValue('--fy')||'0px');
+      input.value=String(i+1);form.hidden=false;
+      try{input.focus({preventScroll:true})}catch(_){input.focus()}
+      input.select();
+    };
+    c.addEventListener('click',function(e){var t=e.target;if(t&&t.nodeType===1&&t.closest('figcaption'))open()});
+    form.addEventListener('submit',function(e){e.preventDefault();go();try{c.focus({preventScroll:true})}catch(_){}});
+    input.addEventListener('input',function(){var d=input.value.replace(/\D/g,'').slice(0,digits);if(d!==input.value)input.value=d});
+    input.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();close();try{c.focus({preventScroll:true})}catch(_){}}});
+    document.addEventListener('pointerdown',function(e){if(!form.hidden&&!form.contains(e.target))close()},true);
+    /* 키보드의 '완료'로 닫으면(다른 곳을 누르지 않고 입력 칸만 빠져나오면) 적은 번호로 갑니다. 탭으로 칸 밖으로 나가면 그냥 닫습니다. */
+    form.addEventListener('focusout',function(e){var from=e.target;setTimeout(function(){
+      if(form.hidden||form.contains(document.activeElement))return;
+      if(from===input&&(!document.activeElement||document.activeElement===document.body))go();else close();
+    },0)});
+    return open;
+  }
   /* 사진 자리: 사진마다 자리 안에 들어가는 크기를 재서(가로 사진은 낮게, 세로 사진은 높게) 그 여백을 --fx · --fy 로 넘깁니다. 사진과 번호표가 그 값을 씁니다.
      화면 크기가 바뀔 때만 다시 잽니다. 넘기는 동안에는 아무것도 바꾸지 않습니다. */
   function fitPhotos(c,wrap){
@@ -524,11 +596,17 @@ html:not(.js) .address{padding-left:0}
   }
   carousels.forEach(function(c){
     var ticking=false,wrap=c.parentNode,prev=wrap.querySelector('.carousel-step.prev'),next=wrap.querySelector('.carousel-step.next');
-    fitPhotos(c,wrap);
-    c.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(function(){ticking=false;warm(c)})}},{passive:true});
-    c.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();step(c,1)}else if(e.key==='ArrowLeft'){e.preventDefault();step(c,-1)}});
-    if(prev)prev.addEventListener('click',function(){step(c,-1)});
-    if(next)next.addEventListener('click',function(){step(c,1)});
+    fitPhotos(c,wrap);dragToTurn(c);
+    var jump=jumpByNumber(c,wrap);
+    /* 이전 · 다음 버튼: 처음에는 숨어 있다가 마우스를 움직이면 나오고, 마지막으로 움직이거나 넘긴 뒤 1초가 지나면 사라집니다.
+       끌어 넘기거나 트랙패드 · 키보드로 넘길 때는 나오지 않습니다. 사라진 자리를 눌러도 넘어가고, 그때 다시 나옵니다. */
+    var hide=0,wake=function(){wrap.classList.remove('quiet');clearTimeout(hide);hide=setTimeout(function(){wrap.classList.add('quiet')},1000)};
+    wrap.classList.add('quiet');
+    wrap.addEventListener('mousemove',function(e){if(!e.buttons)wake()});
+    c.addEventListener('scroll',function(){if(!wrap.classList.contains('quiet'))wake();if(!ticking){ticking=true;requestAnimationFrame(function(){ticking=false;warm(c)})}},{passive:true});
+    c.addEventListener('keydown',function(e){if(e.target!==c)return;if(e.key==='ArrowRight'){e.preventDefault();step(c,1)}else if(e.key==='ArrowLeft'){e.preventDefault();step(c,-1)}else if(e.key==='Enter'){e.preventDefault();jump()}});
+    if(prev)prev.addEventListener('click',function(){wake();step(c,-1)});
+    if(next)next.addEventListener('click',function(){wake();step(c,1)});
   });
   /* 표지: 사진이 큰 원을 따라 돌아 들어옵니다. 보이지 않는 가로 스크롤 띠(.cover-track)가 손가락 움직임을 받고, 그 위치만큼 사진을 원의 중심 둘레로 돌립니다.
      원의 중심은 사진 아랫변에서, 사진 아랫변~화면 바닥 거리의 3배만큼 아래입니다. */
