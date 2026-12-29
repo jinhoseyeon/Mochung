@@ -194,18 +194,18 @@ html:not(.js) .address{padding-left:0}
 @media(max-height:800px){.notice-list{gap:16px}.notice-item>p{margin-top:5px;line-height:1.6}}
 
 /* 마음 전하실 곳 */
-.accounts{position:relative;width:100%;max-width:330px;display:grid;gap:10px;margin-top:24px;text-align:left}
-.account-group{border:1px solid var(--hairline);border-radius:10px;background:var(--map-ground)}
-.account-group summary{list-style:none;display:flex;align-items:center;justify-content:space-between;padding:14px 18px 14px 16px;font-size:var(--t-sub);line-height:1.4;cursor:pointer;-webkit-tap-highlight-color:transparent;font-weight:600}
+.accounts{position:relative;width:100%;max-width:330px;display:grid;margin-top:26px;text-align:left;border-top:1px solid var(--hairline)}
+.account-group{border-bottom:1px solid var(--hairline)}
+.account-group summary{list-style:none;display:flex;align-items:center;justify-content:space-between;padding:15px 8px 15px 4px;font-size:var(--t-sub);line-height:1.4;letter-spacing:.12em;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent;font-weight:400}
 .account-group summary::-webkit-details-marker{display:none}
-.account-group summary::after{content:'';width:8px;height:8px;margin-top:-4px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg)}
+.account-group summary::after{content:'';width:7px;height:7px;margin-top:-4px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);transform:rotate(45deg)}
 .account-group[open] summary::after{margin-top:4px;transform:rotate(-135deg)}
-.account-group summary:focus-visible{outline:1px solid currentColor;outline-offset:-3px;border-radius:10px}
-.account{padding:0 16px 14px}
-.account-who{font-size:var(--t-body);line-height:1.5;font-weight:500}.account-who span{margin-right:8px;font-size:var(--t-small);color:var(--faint);font-weight:400}
-.account-row{display:flex;align-items:center;justify-content:space-between;min-height:40px;margin-top:8px;padding:2px 2px 2px 12px;border-radius:6px;background:var(--tray);font-size:var(--t-body);line-height:1.4;color:var(--ink-2)}
+.account-group summary:focus-visible{outline:1px solid currentColor;outline-offset:-3px}
+.account{padding:0 4px 14px}
+.account-who{font-size:var(--t-body);line-height:1.5;font-weight:400;color:var(--ink)}.account-who span{margin-right:8px;font-size:var(--t-small);color:var(--faint)}
+.account-row{display:flex;align-items:center;justify-content:space-between;min-height:34px;margin-top:0;font-size:var(--t-body);line-height:1.4;color:var(--ink-3)}
 
-.account-copy{display:none;flex:none;width:36px;height:36px;align-items:center;justify-content:center;color:var(--muted)}
+.account-copy{display:none;flex:none;width:36px;height:34px;margin-right:-6px;align-items:center;justify-content:center;color:var(--muted)}
 .js .account-copy{display:inline-flex}
 .account-copy svg{width:17px;height:17px}
 .accounts .copy-status{top:100%;transform:translate(-50%,8px);z-index:7}
@@ -240,7 +240,7 @@ html:not(.js) .address{padding-left:0}
   .cover-script{margin-bottom:calc(var(--rim) + 10px)}.cover-dots{margin-top:calc(var(--rim) + 9px)}.cover-names{margin-top:13px}.cover-date{margin-top:8px}
   .map-apps{margin-top:10px}.map-apps a{padding:10px 6px}
   .notice-list{gap:13px}.notice-item>p{margin-top:4px}
-  .gift-lead{line-height:1.7}.accounts{margin-top:12px;gap:8px}.account-group summary{padding:9px 16px 9px 14px}.account{padding:0 14px 10px}.account-row{margin-top:5px;min-height:34px}.account-row+.account-who{margin-top:8px}.account-copy{width:34px;height:34px}
+  .gift-lead{line-height:1.7}.accounts{margin-top:12px}.account-group summary{padding:9px 8px 9px 4px}.account{padding:0 4px 10px}.account-row{margin-top:5px;min-height:34px}.account-row+.account-who{margin-top:8px}.account-copy{width:34px;height:34px}
 }
 @media(max-height:620px){
   :root{--cover-rest:166px;--t-display:27px;--t-title:19px;--t-sub:14.5px;--t-body:13px;--t-small:11.5px;--t-micro:10.5px;--after-title:14px}
@@ -252,7 +252,7 @@ html:not(.js) .address{padding-left:0}
   .time{margin-top:10px}
   .place-note{margin-top:2px}.address{margin-top:0}.map{margin-top:4px}.map-apps{margin-top:8px}.map-apps a{padding:8px 6px}
   .notice-list{gap:9px}.notice-item>p{margin-top:2px;line-height:1.55}
-  .gift-lead{line-height:1.6}.accounts{margin-top:10px;gap:6px}.account-group summary{padding:7px 14px 7px 12px}.account{padding:0 12px 8px}.account-row{margin-top:4px;min-height:32px}.account-row+.account-who{margin-top:7px}.account-copy{width:32px;height:32px}
+  .gift-lead{line-height:1.6}.accounts{margin-top:10px}.account-group summary{padding:7px 8px 7px 4px}.account{padding:0 4px 8px}.account-row{margin-top:4px;min-height:32px}.account-row+.account-who{margin-top:7px}.account-copy{width:32px;height:32px}
 }
 @media(max-height:430px){
   :root{--cover-rest:143px;--t-display:22px;--t-title:16px;--t-sub:13px;--t-body:11.5px;--t-small:11px;--t-micro:10px;--after-title:8px}
@@ -265,7 +265,7 @@ html:not(.js) .address{padding-left:0}
   .time{margin-top:6px}.venue-sub{margin-top:3px}
   .place-note{margin-top:0}.copy-btn{height:28px}.map{margin-top:2px;min-height:70px}.map-apps{margin-top:5px}.map-apps a{padding:5px 6px}
   .notice-list{gap:8px 22px;grid-template-columns:1fr 1fr;align-items:start;width:100%}.notice-item>p{margin-top:1px;line-height:1.5}
-  .gift-lead{line-height:1.5}.gift-lead br{display:none}.accounts{margin-top:6px;gap:6px;max-width:520px;grid-template-columns:1fr 1fr;align-items:start}.account-group summary{padding:5px 12px 5px 10px}.account{padding:0 10px 6px}.account-row{margin-top:2px;min-height:28px}.account-row+.account-who{margin-top:5px}.account-copy{width:30px;height:28px}
+  .gift-lead{line-height:1.5}.gift-lead br{display:none}.accounts{margin-top:6px;column-gap:28px;max-width:520px;grid-template-columns:1fr 1fr;align-items:start;border-top:0}.account-group{border-top:1px solid var(--hairline)}.account-group summary{padding:5px 8px 5px 4px}.account{padding:0 4px 6px}.account-row{margin-top:2px;min-height:28px}.account-row+.account-who{margin-top:5px}.account-copy{width:30px;height:28px}
   .thanks-title{margin-top:4px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scene-inner{animation:none!important}.photo-set.studio,.photo-set.snap,.tab-underline{animation-timing-function:steps(1,end)!important}.copy-status,.top-menu-mark,.cover-dots i,.carousel-step{transition:none}}
