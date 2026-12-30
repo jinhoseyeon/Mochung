@@ -5,7 +5,7 @@
    화면이 낮아지면 맨 아래 @media에서 --after-title은 제목과 첫 내용 사이 간격 */
 :root{color-scheme:light;/* 바탕:페이지(위아래 띠 포함) · 각 화면 · 사진 뒤 */
 --page:#f1f0ec;--panel:#f7f6f2;--tray:#eceae5;/* 글자:진한 순서 */
---ink:#171614;--ink-2:#33312e;--ink-3:#474542;--muted:#5c5a56;--faint:#6b6965;--fainter:#716f6a;--rule:#8a8883;--border:#999792;--hairline:#d9d7d1;--dot:#4f4d4a;--dot-halo:#f4f3ef80;--chip:rgba(255,255,255,.9);--chip-line:rgba(23,22,20,.16);--map-ground:#fbfaf8;--card:#fefdfb;--well:#f2f1ed;--map-road:#e3e1db;--serif:Georgia,'Times New Roman',serif;--sans:'Apple SD Gothic Neo','Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;--panel-h:min(88vh,760px);--gutter:calc((100vh - var(--panel-h))/2);--ease:cubic-bezier(.45,0,.25,1);--cover-rest:calc(clamp(20px,6vw,42px) + 186px);--t-display:32px;--t-title:21px;--t-sub:16px;--t-body:14px;--t-small:12.5px;--t-micro:11px;--after-title:30px}
+--ink:#171614;--ink-2:#33312e;--ink-3:#474542;--muted:#5c5a56;--faint:#6b6965;--fainter:#716f6a;--rule:#8a8883;--border:#999792;--hairline:#d9d7d1;--dot:#4f4d4a;--dot-halo:#f4f3ef80;--chip:rgba(255,255,255,.9);--chip-line:rgba(23,22,20,.16);--map-ground:#fbfaf8;--map-road:#e3e1db;--serif:Georgia,'Times New Roman',serif;--sans:'Apple SD Gothic Neo','Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;--panel-h:min(88vh,760px);--gutter:calc((100vh - var(--panel-h))/2);--ease:cubic-bezier(.45,0,.25,1);--cover-rest:calc(clamp(20px,6vw,42px) + 186px);--t-display:32px;--t-title:21px;--t-sub:16px;--t-body:14px;--t-small:12.5px;--t-micro:11px;--after-title:30px}
 @supports(height:1svh){:root{--panel-h:min(88svh,760px);--gutter:calc((100svh - var(--panel-h))/2)}}
 *{box-sizing:border-box}
 /* overflow-anchor */
@@ -68,7 +68,8 @@ p,h1,h2,h3,figure{margin:0}
 /* 초대의 글 */
 .invitation-lead{font-size:var(--t-sub);font-weight:400;line-height:1.9;color:var(--ink);margin-top:var(--after-title)}
 .invitation .copy{margin-top:26px}
-.parents{margin-top:30px;display:grid;gap:8px;font-size:var(--t-body);line-height:1.6;color:var(--faint)}
+.parents{margin-top:30px;display:grid;grid-template-columns:auto auto;justify-content:center;row-gap:8px;text-align:left;font-size:var(--t-body);line-height:1.6;color:var(--faint)}
+.parents p{display:contents}
 .parents .child{color:var(--ink);margin-left:.9em;letter-spacing:.06em;font-weight:500}
 
 /* 갤러리: 스튜디오 · 스냅 두 장이 같은 자리에서 바뀝니다 */
@@ -200,20 +201,19 @@ html:not(.js) .address{padding-left:0}
 .side-tabs label{display:block;text-align:center;padding:11px 4px 12px;font-size:var(--t-body);line-height:1.4;color:var(--faint);border-bottom:1px solid var(--hairline);cursor:pointer;-webkit-tap-highlight-color:transparent}
 #side-groom:checked~.side-tabs label[for="side-groom"],#side-bride:checked~.side-tabs label[for="side-bride"]{color:var(--ink);border-bottom-color:var(--ink);box-shadow:0 1px 0 var(--ink)}
 #side-groom:focus-visible~.side-tabs label[for="side-groom"],#side-bride:focus-visible~.side-tabs label[for="side-bride"]{outline:1px solid var(--ink-3);outline-offset:-4px}
-.side{display:grid;gap:10px;margin-top:16px}
 #side-groom:checked~.side.bride,#side-bride:checked~.side.groom{display:none}
-.account{padding:13px 16px 14px;border-radius:12px;background:var(--card);box-shadow:0 1px 2px rgba(23,22,20,.04),0 6px 16px rgba(23,22,20,.06)}
-.account-who{display:flex;justify-content:space-between;align-items:baseline;font-size:var(--t-body);line-height:1.5;color:var(--ink)}.account-who span{color:var(--muted)}
-.account-row{display:flex;align-items:center;justify-content:space-between;margin-top:9px;padding:7px 4px 8px 12px;border-radius:8px;background:var(--well)}
-.account-number{display:grid;gap:1px;min-width:0}
-.account-bank{font-size:var(--t-small);line-height:1.4;color:var(--faint)}
-.account-digits{font-size:var(--t-body);line-height:1.4;letter-spacing:.02em;color:var(--ink-2);white-space:nowrap}
-.account-copy{display:none;flex:none;width:38px;height:38px;align-items:center;justify-content:center;color:var(--muted)}
+.side{padding-top:6px}
+.account{display:flex;justify-content:space-between;gap:14px;padding:18px 0 16px;border-bottom:1px solid var(--hairline)}
+.account-who{display:grid;font-size:var(--t-sub);line-height:26px;color:var(--ink)}
+.account-who span{font-size:var(--t-small);line-height:20px;color:var(--faint)}
+.account-row{display:grid;justify-items:end;align-content:start}
+.account-number{font-size:var(--t-body);line-height:20px;color:var(--ink-2);white-space:nowrap}
+.account-copy{display:none;align-items:center;gap:6px;margin-block:-9px;padding:9px 0 9px 16px;font-size:var(--t-small);line-height:26px;color:var(--muted);-webkit-tap-highlight-color:transparent}
 .js .account-copy{display:inline-flex}
-.account-copy svg{width:17px;height:17px}
+.account-copy svg{width:15px;height:15px}
 .accounts .copy-status{top:100%;transform:translate(-50%,8px);z-index:7}
 .gift-lead{margin-top:var(--after-title);font-size:var(--t-body);line-height:1.9;color:var(--ink-3)}
-@media(max-height:800px){.gift-lead{line-height:1.75}.accounts{margin-top:16px}.side{gap:8px;margin-top:12px}.account{padding:10px 14px 11px}.account-row{margin-top:7px;padding-block:5px 6px}}
+@media(max-height:800px){.gift-lead{line-height:1.75}.accounts{margin-top:18px}.account{padding:16px 0 14px}}
 @media(max-height:560px){.gift-lead{display:none}}
 
 /* 감사 인사 */
@@ -240,19 +240,19 @@ html:not(.js) .address{padding-left:0}
   .cover-script{margin-bottom:calc(var(--rim) + 10px)}.cover-dots{margin-top:calc(var(--rim) + 9px)}.cover-names{margin-top:13px}.cover-date{margin-top:8px}
   .map-apps{margin-top:10px}.map-apps a{padding:10px 6px}
   .notice-list{gap:13px}.notice-item>p{margin-top:4px}
-  .gift-lead{line-height:1.7}.accounts{margin-top:10px}.side-tabs label{padding:8px 4px 9px}.side{gap:7px;margin-top:10px}.account{padding:8px 12px 9px}.account-row{margin-top:5px;padding:4px 2px 4px 10px}.account-number{display:flex;gap:7px;align-items:baseline}.account-copy{width:34px;height:32px}
+  .gift-lead{line-height:1.7}.accounts{margin-top:12px}.side-tabs label{padding:9px 4px 10px}.side{padding-top:4px}.account{padding:13px 0 11px}.account-who,.account-copy{line-height:24px}
 }
 @media(max-height:620px){
   :root{--cover-rest:166px;--t-display:27px;--t-title:19px;--t-sub:14.5px;--t-body:13px;--t-small:11.5px;--t-micro:10.5px;--after-title:14px}
   .scene-inner{padding:22px;padding-bottom:50px}.scene-links{bottom:9px}.rule{margin:18px auto}
   
   .cover .scene-inner{--rim:5px}.cover-script{margin-bottom:calc(var(--rim) + 8px)}.cover-dots{margin-top:calc(var(--rim) + 8px)}.cover-names{margin-top:10px}.cover-date{margin-top:5px}
-  .invitation-lead{line-height:1.7}.invitation .copy{margin-top:16px;line-height:2}.parents{margin-top:18px;gap:4px}
+  .invitation-lead{line-height:1.7}.invitation .copy{margin-top:16px;line-height:2}.parents{margin-top:18px;row-gap:4px}
   .gallery-fixed{padding:16px 24px 8px}.gallery-header{margin-bottom:10px}.gallery-tabs{margin-top:5px}.gallery-tabs a{padding:8px 6px 10px}.gallery-footer{margin-top:4px;height:31px;min-height:31px}
   .time{margin-top:10px}
   .place-note{margin-top:2px}.address{margin-top:0}.map{margin-top:4px}.map-apps{margin-top:8px}.map-apps a{padding:8px 6px}
   .notice-list{gap:9px}.notice-item>p{margin-top:2px;line-height:1.55}
-  .gift-lead{line-height:1.6}.accounts{margin-top:8px}.side-tabs label{padding:6px 4px 7px}.side{gap:6px;margin-top:8px}.account{padding:6px 12px 7px}.account-row{margin-top:4px;padding:2px 2px 2px 10px}.account-copy{height:30px}
+  .gift-lead{line-height:1.6}.accounts{margin-top:8px}.side-tabs label{padding:6px 4px 7px}.side{padding-top:2px}.account{padding:10px 0 8px}.account-who,.account-copy{line-height:22px}.account-who span,.account-number{line-height:18px}
 }
 @media(max-height:430px){
   :root{--cover-rest:143px;--t-display:22px;--t-title:16px;--t-sub:13px;--t-body:11.5px;--t-small:11px;--t-micro:10px;--after-title:8px}
@@ -260,12 +260,12 @@ html:not(.js) .address{padding-left:0}
   .scene-inner{padding:14px;padding-bottom:38px}.scene-links{bottom:1px}.rule{margin:10px auto}
   
   .cover .scene-inner{--rim:4px;--k:0}.cover-script{width:150px;margin-bottom:calc(var(--rim) + 4px)}.cover-dots{margin-top:calc(var(--rim) + 5px);height:4px}.cover-dots i{height:4px}.cover-names{margin-top:5px}.cover-date{margin-top:1px}
-  .invitation-lead{line-height:1.5}.invitation .copy{line-height:1.7;margin-top:8px}.parents{margin-top:8px;gap:0}
+  .invitation-lead{line-height:1.5}.invitation .copy{line-height:1.7;margin-top:8px}.parents{margin-top:8px;row-gap:0}
   .gallery-fixed{padding:10px 24px 4px}.gallery-header{margin-bottom:6px}.gallery-tabs{margin-top:2px}.gallery-tabs a{padding:5px 6px 7px}.gallery-footer{height:26px;min-height:26px;margin-top:2px}
   .time{margin-top:6px}.venue-sub{margin-top:3px}
   .place-note{margin-top:0}.copy-btn{height:28px}.map{margin-top:2px;min-height:70px}.map-apps{margin-top:5px}.map-apps a{padding:5px 6px}
   .notice-list{gap:8px 22px;grid-template-columns:1fr 1fr;align-items:start;width:100%}.notice-item>p{margin-top:1px;line-height:1.5}
-  .gift-lead{line-height:1.5}.gift-lead br{display:none}.accounts{margin-top:4px;max-width:380px}.side-tabs label{padding:4px 4px 5px}.side{gap:6px;margin-top:8px}.account{display:flex;align-items:center;gap:12px;padding:3px 4px 3px 14px}.account-who{flex:none;min-width:92px;gap:8px}.account-row{flex:1;min-width:0;margin-top:0;padding:0 0 0 10px;background:none}.account-copy{width:32px;height:30px}
+  .gift-lead{line-height:1.5}.gift-lead br{display:none}.accounts{margin-top:4px;max-width:440px}.side-tabs label{padding:4px 4px 5px}.side{padding-top:0}.account{align-items:center;padding:6px 0}.account-who{display:flex;align-items:baseline;gap:10px}.account-who span{min-width:3.2em}.account-row{display:flex;align-items:center}
   .thanks-title{margin-top:4px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scene-inner{animation:none!important}.photo-set.studio,.photo-set.snap,.tab-underline{animation-timing-function:steps(1,end)!important}.copy-status,.top-menu-mark,.cover-dots i,.carousel-step{transition:none}}
@@ -443,19 +443,19 @@ html:not(.js) .address{padding-left:0}
 <div class="side-tabs"><label for="side-groom">신랑측에게</label><label for="side-bride">신부측에게</label></div>
 <div class="side groom">
 <div class="account"><p class="account-who"><span>신랑</span>김진호</p>
-<p class="account-row"><span class="account-number"><span class="account-bank">하나은행</span><span class="account-digits">575-910070-48907</span></span><button aria-label="신랑 김진호 계좌번호 복사" class="account-copy" data-copy="575-910070-48907" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 20 20"><rect height="11" rx="2" width="9" x="7.5" y="6"/><path d="M5 14.5h-.5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v.5"/></svg></button></p></div>
+<p class="account-row"><span class="account-number">하나은행 <span class="account-digits">575-910070-48907</span></span><button aria-label="신랑 김진호 계좌번호 복사하기" class="account-copy" data-copy="575-910070-48907" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 20 20"><rect height="11" rx="2" width="9" x="7.5" y="6"/><path d="M5 14.5h-.5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v.5"/></svg>복사하기</button></p></div>
 <div class="account"><p class="account-who"><span>아버지</span>김재순</p>
-<p class="account-row"><span class="account-number"><span class="account-bank">국민은행</span><span class="account-digits">001-21-1131-274</span></span><button aria-label="아버지 김재순 계좌번호 복사" class="account-copy" data-copy="001-21-1131-274" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 20 20"><rect height="11" rx="2" width="9" x="7.5" y="6"/><path d="M5 14.5h-.5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v.5"/></svg></button></p></div>
+<p class="account-row"><span class="account-number">국민은행 <span class="account-digits">001-21-1131-274</span></span><button aria-label="아버지 김재순 계좌번호 복사하기" class="account-copy" data-copy="001-21-1131-274" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 20 20"><rect height="11" rx="2" width="9" x="7.5" y="6"/><path d="M5 14.5h-.5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v.5"/></svg>복사하기</button></p></div>
 <div class="account"><p class="account-who"><span>어머니</span>이혜경</p>
-<p class="account-row"><span class="account-number"><span class="account-bank">국민은행</span><span class="account-digits">624802-01-369665</span></span><button aria-label="어머니 이혜경 계좌번호 복사" class="account-copy" data-copy="624802-01-369665" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 20 20"><rect height="11" rx="2" width="9" x="7.5" y="6"/><path d="M5 14.5h-.5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v.5"/></svg></button></p></div>
+<p class="account-row"><span class="account-number">국민은행 <span class="account-digits">624802-01-369665</span></span><button aria-label="어머니 이혜경 계좌번호 복사하기" class="account-copy" data-copy="624802-01-369665" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 20 20"><rect height="11" rx="2" width="9" x="7.5" y="6"/><path d="M5 14.5h-.5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v.5"/></svg>복사하기</button></p></div>
 </div>
 <div class="side bride">
 <div class="account"><p class="account-who"><span>신부</span>정세연</p>
-<p class="account-row"><span class="account-number"><span class="account-bank">하나은행</span><span class="account-digits">183-910476-68007</span></span><button aria-label="신부 정세연 계좌번호 복사" class="account-copy" data-copy="183-910476-68007" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 20 20"><rect height="11" rx="2" width="9" x="7.5" y="6"/><path d="M5 14.5h-.5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v.5"/></svg></button></p></div>
+<p class="account-row"><span class="account-number">하나은행 <span class="account-digits">183-910476-68007</span></span><button aria-label="신부 정세연 계좌번호 복사하기" class="account-copy" data-copy="183-910476-68007" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 20 20"><rect height="11" rx="2" width="9" x="7.5" y="6"/><path d="M5 14.5h-.5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v.5"/></svg>복사하기</button></p></div>
 <div class="account"><p class="account-who"><span>아버지</span>정성근</p>
-<p class="account-row"><span class="account-number"><span class="account-bank">씨티은행</span><span class="account-digits">501-56917-261</span></span><button aria-label="아버지 정성근 계좌번호 복사" class="account-copy" data-copy="501-56917-261" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 20 20"><rect height="11" rx="2" width="9" x="7.5" y="6"/><path d="M5 14.5h-.5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v.5"/></svg></button></p></div>
+<p class="account-row"><span class="account-number">씨티은행 <span class="account-digits">501-56917-261</span></span><button aria-label="아버지 정성근 계좌번호 복사하기" class="account-copy" data-copy="501-56917-261" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 20 20"><rect height="11" rx="2" width="9" x="7.5" y="6"/><path d="M5 14.5h-.5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v.5"/></svg>복사하기</button></p></div>
 <div class="account"><p class="account-who"><span>어머니</span>이인선</p>
-<p class="account-row"><span class="account-number"><span class="account-bank">신한은행</span><span class="account-digits">110-515-640706</span></span><button aria-label="어머니 이인선 계좌번호 복사" class="account-copy" data-copy="110-515-640706" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 20 20"><rect height="11" rx="2" width="9" x="7.5" y="6"/><path d="M5 14.5h-.5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v.5"/></svg></button></p></div>
+<p class="account-row"><span class="account-number">신한은행 <span class="account-digits">110-515-640706</span></span><button aria-label="어머니 이인선 계좌번호 복사하기" class="account-copy" data-copy="110-515-640706" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 20 20"><rect height="11" rx="2" width="9" x="7.5" y="6"/><path d="M5 14.5h-.5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v.5"/></svg>복사하기</button></p></div>
 </div>
 <span aria-live="polite" class="copy-status" id="gift-status" role="status"></span>
 </div>
@@ -715,7 +715,8 @@ html:not(.js) .address{padding-left:0}
     cover.addEventListener('keydown',function(e){var dir=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(dir){e.preventDefault();clearTimeout(timer);if(spin)endIntro();go(dir,function(){wait(AFTER)})}});
     cover.addEventListener('scrollend',function(){if(!held&&!anim){clearTimeout(idle);settle()}});
     if('IntersectionObserver' in window)new IntersectionObserver(function(en){onscreen=en[en.length-1].isIntersecting},{threshold:.5}).observe(coverScene);
-    window.addEventListener('resize',function(){if(spin)endIntro();finish();layout()});window.addEventListener('load',layout);
+    /* 인앱 브라우저는 열린 직후 창 크기가 바뀝니다. 돌던 사진은 멈추지 않고 자리만 다시 잽니다(크기가 늦게 맞는 경우가 있어 한 번 더). */
+    var again=0;window.addEventListener('resize',function(){layout();clearTimeout(again);again=setTimeout(layout,400)});window.addEventListener('load',layout);
     /* 여는 연출: 표지 사진을 모두 받아 그릴 준비가 끝나면, 첫 사진에서 출발해 사진들이 원 궤적으로 천천히 한 바퀴 지나가고 첫 사진이 다시 홈에 앉습니다(사진 한 장에 0.9초, 길어도 6초).
        천천히 출발해 천천히 멈춥니다(사인 곡선). 사진 순서 표시도 지나가는 사진을 따라갑니다.
        4초가 지나도 다 받지 못하면 한 바퀴는 건너뛰고, 첫 사진만 받는 대로 한 번 돌아 들어옵니다. 손을 대면 바로 끝냅니다. */
