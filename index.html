@@ -224,12 +224,17 @@ html:not(.js) .address{padding-left:0}
 /* 오른쪽 점: 화면 바로가기 */
 /* 위쪽 바로가기 메뉴 */
 .top-menu{position:fixed;top:0;left:0;right:0;z-index:11;height:max(var(--gutter),36px);display:flex;justify-content:center;background:var(--page);box-shadow:0 1px 0 var(--hairline)}
-.top-menu-inner{position:relative;width:min(100%,520px);display:flex;align-items:stretch;padding:env(safe-area-inset-top,0px) 14px 0}
+.top-menu-inner{--bgm:0px;position:relative;width:min(100%,520px);display:flex;align-items:stretch;padding:env(safe-area-inset-top,0px) calc(14px + var(--bgm)) 0 14px}
+.js .top-menu-inner.with-bgm{--bgm:32px}
 .top-menu a{flex:1;display:flex;align-items:center;justify-content:center;font-size:var(--t-small);line-height:1.4;letter-spacing:.14em;text-indent:.14em;color:var(--faint);transition:color .25s}
 .top-menu a[aria-current]{color:var(--ink);font-weight:700}
-.top-menu a:focus-visible{outline:1px solid currentColor;outline-offset:-4px}
+.top-menu a:focus-visible,.bgm:focus-visible{outline:1px solid currentColor;outline-offset:-4px}
+/* 배경음악 버튼 */
+.bgm{position:absolute;right:2px;top:env(safe-area-inset-top,0px);bottom:0;width:44px;display:none;align-items:center;justify-content:center;font-size:var(--t-small);line-height:1.4;color:var(--muted);opacity:0;pointer-events:none;transition:opacity .4s}
+.js .bgm{display:flex}.bgm.ready{opacity:1;pointer-events:auto}.bgm svg{width:18px;height:18px;margin-block:-4px;vertical-align:baseline;transform:translateY(calc(5px - var(--mid,.36em)))}
+.bgm[aria-pressed="true"]{color:var(--ink)}.bgm .wave,.bgm[aria-pressed="true"] .cross{display:none}.bgm[aria-pressed="true"] .wave{display:inline}
 /* 지금 보는 화면의 항목 아래로 밑줄이 옮겨 갑니다 (--at: 항목 순서) */
-.top-menu-mark{position:absolute;left:14px;bottom:0;width:calc((100% - 28px)/5);height:2px;opacity:0;pointer-events:none;transform:translateX(calc(var(--at,0)*100%));transition:transform .45s var(--ease),opacity .25s}
+.top-menu-mark{position:absolute;left:14px;bottom:0;width:calc((100% - 28px - var(--bgm))/5);height:2px;opacity:0;pointer-events:none;transform:translateX(calc(var(--at,0)*100%));transition:transform .45s var(--ease),opacity .25s}
 .top-menu-mark::after{content:'';display:block;width:26px;height:2px;margin-inline:auto;background:var(--ink)}
 @supports(animation-timeline:scroll(root)){
 }
@@ -471,7 +476,7 @@ html:not(.js) .address{padding-left:0}
 </div></section>
 
 </main>
-<nav aria-label="바로가기 메뉴" class="top-menu"><div class="top-menu-inner"><a href="#cover">표지</a><a href="#studio-stop">갤러리</a><a href="#date">일시</a><a href="#location">장소</a><a href="#notice">안내</a><span aria-hidden="true" class="top-menu-mark"></span></div></nav>
+<nav aria-label="바로가기 메뉴" class="top-menu"><div class="top-menu-inner with-bgm"><a href="#cover">표지</a><a href="#studio-stop">갤러리</a><a href="#date">일시</a><a href="#location">장소</a><a href="#notice">안내</a><span aria-hidden="true" class="top-menu-mark"></span><button aria-label="배경음악" aria-pressed="false" class="bgm" data-src="bgm.dat" type="button"><span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" viewBox="0 0 20 20"><path d="M3 8v4h2.7l3.8 3.2V4.8L5.7 8z"/><path class="wave" d="M12.4 7.7c1.1 1.3 1.1 3.3 0 4.6M14.7 5.7c2.2 2.4 2.2 6.2 0 8.6"/><path class="cross" d="M13 8l4 4M17 8l-4 4"/></svg></span></button></div></nav>
 
 <script>
 /* 스크립트가 맡는 일: 주소 · 계좌번호 복사, 갤러리의 옆 사진 미리 불러오기와 버튼 · 방향키 넘김, 사파리에서 사진 확대 막기. 스크립트가 꺼져 있어도 넘겨 보기는 그대로 됩니다. */
@@ -495,6 +500,31 @@ html:not(.js) .address{padding-left:0}
   var GROUP=[0,0,1,1,2,3,4,-1,-1];
   var light=function(){var h=first?first.getBoundingClientRect().height:1,g=GROUP[Math.max(0,Math.min(GROUP.length-1,Math.round(window.pageYOffset/(h||1))))];if(g!==lit){lit=g;menu.forEach(function(a,i){if(i===g)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});if(menuMark){if(g>=0)menuMark.style.setProperty('--at',g);menuMark.style.opacity=g>=0?1:0}}};
   window.addEventListener('scroll',function(){if(!menuBusy){menuBusy=true;requestAnimationFrame(function(){menuBusy=false;light()})}},{passive:true});light();
+
+  /* 배경음악: 화면을 처음 톡 누를 때 시작하고, 위쪽 버튼으로 끄고 켭니다. 화면을 벗어나면 멈춥니다. */
+  var bgm=document.querySelector('.bgm');
+  if(bgm)window.addEventListener('load',function(){
+    /* 글꼴마다 글자 높이가 달라서, 메뉴 글자의 한가운데를 재어 아이콘을 맞춥니다 */
+    var pen=document.createElement('canvas').getContext('2d');pen.font='100px '+getComputedStyle(bgm).fontFamily;
+    var ink=pen.measureText('안내');if(/100px/.test(pen.font)&&ink.actualBoundingBoxAscent)bgm.style.setProperty('--mid',(ink.actualBoundingBoxAscent-ink.actualBoundingBoxDescent)/200+'em');
+    var song=null,back=false,keep=function(v){try{if(v)sessionStorage.setItem('bgm',v);return sessionStorage.getItem('bgm')}catch(e){return v}};
+    var sound=function(type){try{if(navigator.audioSession)navigator.audioSession.type=type}catch(e){}};
+    var play=function(){var p=song.play();if(p&&p.catch)p.catch(function(){})};
+    var first=function(e){
+      if(!song||!song.paused||(e.target.closest&&e.target.closest('.bgm,#location,#gift')))return;
+      sound('ambient');play();   /* 아이폰 무음 모드에서는 소리를 내지 않습니다 */
+    };
+    var arm=function(on){['touchend','click'].forEach(function(t){document[on?'addEventListener':'removeEventListener'](t,first,true)})};
+    fetch(bgm.getAttribute('data-src')).then(function(r){if(!r.ok)throw r;return r.arrayBuffer()}).then(function(b){
+      for(var w=new Uint32Array(b),i=0;i<w.length;i++)w[i]^=Math.imul(i+1,2654435761);
+      song=new Audio(URL.createObjectURL(new Blob([w],{type:'audio/mpeg'})));song.loop=true;
+      song.addEventListener('playing',function(){arm(false);bgm.setAttribute('aria-pressed','true')});
+      song.addEventListener('pause',function(){bgm.setAttribute('aria-pressed','false')});
+      bgm.addEventListener('click',function(){if(song.paused){keep('on');sound('playback');play()}else{keep('off');arm(false);song.pause()}});
+      document.addEventListener('visibilitychange',function(){if(document.hidden){back=!song.paused;song.pause()}else if(back){back=false;play()}});
+      bgm.classList.add('ready');if(keep()!=='off')arm(true);
+    }).catch(function(){bgm.parentNode.classList.remove('with-bgm');bgm.parentNode.removeChild(bgm)});
+  });
 
   /* 갤러리: 옆 사진을 미리 불러 두고, 방향키와 이전 · 다음 버튼으로도 넘깁니다 */
   /* ───── 갤러리 ─────
