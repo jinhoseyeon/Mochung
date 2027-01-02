@@ -501,7 +501,7 @@ html:not(.js) .address{padding-left:0}
   var light=function(){var h=first?first.getBoundingClientRect().height:1,g=GROUP[Math.max(0,Math.min(GROUP.length-1,Math.round(window.pageYOffset/(h||1))))];if(g!==lit){lit=g;menu.forEach(function(a,i){if(i===g)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});if(menuMark){if(g>=0)menuMark.style.setProperty('--at',g);menuMark.style.opacity=g>=0?1:0}}};
   window.addEventListener('scroll',function(){if(!menuBusy){menuBusy=true;requestAnimationFrame(function(){menuBusy=false;light()})}},{passive:true});light();
 
-  /* 배경음악: 화면을 처음 톡 누를 때 시작하고, 위쪽 버튼으로 끄고 켭니다. 화면을 벗어나면 멈춥니다. */
+  /* 배경음악: 켜짐이 기본입니다. 열리면 바로 재생하고, 브라우저가 막으면 처음 톡 누를 때 시작합니다. */
   var bgm=document.querySelector('.bgm');
   if(bgm)window.addEventListener('load',function(){
     /* 글꼴마다 글자 높이가 달라서, 메뉴 글자의 한가운데를 재어 아이콘을 맞춥니다 */
@@ -522,7 +522,7 @@ html:not(.js) .address{padding-left:0}
       song.addEventListener('pause',function(){bgm.setAttribute('aria-pressed','false')});
       bgm.addEventListener('click',function(){if(song.paused){keep('on');sound('playback');play()}else{keep('off');arm(false);song.pause()}});
       document.addEventListener('visibilitychange',function(){if(document.hidden){back=!song.paused;song.pause()}else if(back){back=false;play()}});
-      bgm.classList.add('ready');if(keep()!=='off')arm(true);
+      bgm.classList.add('ready');if(keep()!=='off'){bgm.setAttribute('aria-pressed','true');arm(true);if(!document.hidden){sound('ambient');play()}}
     }).catch(function(){bgm.parentNode.classList.remove('with-bgm');bgm.parentNode.removeChild(bgm)});
   });
 
